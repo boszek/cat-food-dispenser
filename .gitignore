@@ -1,0 +1,13 @@
+# Python virtual environments & caches
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# OS & temporary archives
+.DS_Store
+*.zip

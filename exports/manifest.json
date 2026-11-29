@@ -1,0 +1,1447 @@
+{
+  "name": "Outdoor 1-Week Automatic Cat Food Dispenser v2",
+  "units": "mm",
+  "blender_scale_to_m": 0.001,
+  "parts": [
+    {
+      "name": "01_Base_AntMoat",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1205888.801,
+      "bbox": {
+        "min": [
+          -112.0,
+          -108.0,
+          0.0
+        ],
+        "max": [
+          112.0,
+          140.0,
+          34.0
+        ],
+        "size": [
+          224.0,
+          248.0,
+          34.0
+        ]
+      },
+      "color": [
+        0.14,
+        0.16,
+        0.19,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/01_Base_AntMoat.stl"
+    },
+    {
+      "name": "02_Base_Ballast_Plug",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 28706.123,
+      "bbox": {
+        "min": [
+          -59.6,
+          -77.6,
+          0.2
+        ],
+        "max": [
+          59.6,
+          -10.4,
+          3.8
+        ],
+        "size": [
+          119.2,
+          67.2,
+          3.6
+        ]
+      },
+      "color": [
+        0.26,
+        0.3,
+        0.35,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/02_Base_Ballast_Plug.stl"
+    },
+    {
+      "name": "03_Main_Pedestal_Valve_Body",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 599285.637,
+      "bbox": {
+        "min": [
+          -52.0,
+          -82.0,
+          34.0
+        ],
+        "max": [
+          52.0,
+          20.0,
+          194.0
+        ],
+        "size": [
+          104.0,
+          102.0,
+          160.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.81,
+        0.84,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/03_Main_Pedestal_Valve_Body.stl"
+    },
+    {
+      "name": "04_Rotor_Access_Cap",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 85291.288,
+      "bbox": {
+        "min": [
+          -50.0,
+          -82.0,
+          112.0
+        ],
+        "max": [
+          -30.4,
+          -2.0,
+          192.0
+        ],
+        "size": [
+          19.6,
+          80.0,
+          80.0
+        ]
+      },
+      "color": [
+        0.14,
+        0.16,
+        0.19,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/04_Rotor_Access_Cap.stl"
+    },
+    {
+      "name": "05_TPU_Rotary_Star_Valve",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 41419.889,
+      "bbox": {
+        "min": [
+          -29.3,
+          -73.156,
+          118.416
+        ],
+        "max": [
+          29.3,
+          -10.844,
+          185.584
+        ],
+        "size": [
+          58.6,
+          62.311,
+          67.167
+        ]
+      },
+      "color": [
+        0.95,
+        0.34,
+        0.05,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/05_TPU_Rotary_Star_Valve.stl"
+    },
+    {
+      "name": "06_TPU_AntiPaw_Flap",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 2065.898,
+      "bbox": {
+        "min": [
+          -26.0,
+          13.5,
+          81.5
+        ],
+        "max": [
+          26.0,
+          16.5,
+          99.0
+        ],
+        "size": [
+          52.0,
+          3.0,
+          17.5
+        ]
+      },
+      "color": [
+        0.95,
+        0.34,
+        0.05,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/06_TPU_AntiPaw_Flap.stl"
+    },
+    {
+      "name": "07_Gear_Driven_48T",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 27087.493,
+      "bbox": {
+        "min": [
+          44.0,
+          -73.184,
+          120.816
+        ],
+        "max": [
+          54.0,
+          -10.816,
+          183.184
+        ],
+        "size": [
+          10.0,
+          62.369,
+          62.369
+        ]
+      },
+      "color": [
+        0.06,
+        0.52,
+        0.6,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/07_Gear_Driven_48T.stl"
+    },
+    {
+      "name": "08_Gear_Pinion_12T",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1557.753,
+      "bbox": {
+        "min": [
+          44.0,
+          -77.374,
+          116.626
+        ],
+        "max": [
+          54.0,
+          -60.013,
+          133.987
+        ],
+        "size": [
+          10.0,
+          17.361,
+          17.361
+        ]
+      },
+      "color": [
+        0.06,
+        0.52,
+        0.6,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/08_Gear_Pinion_12T.stl"
+    },
+    {
+      "name": "09_N20_Motor_Mount_Bracket",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 5528.026,
+      "bbox": {
+        "min": [
+          40.2,
+          -76.693,
+          100.5
+        ],
+        "max": [
+          69.5,
+          -46.5,
+          133.307
+        ],
+        "size": [
+          29.3,
+          30.193,
+          32.807
+        ]
+      },
+      "color": [
+        0.26,
+        0.3,
+        0.35,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/09_N20_Motor_Mount_Bracket.stl"
+    },
+    {
+      "name": "10_Motor_Pod_Cover",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 92921.396,
+      "bbox": {
+        "min": [
+          42.0,
+          -81.5,
+          88.0
+        ],
+        "max": [
+          92.0,
+          -2.0,
+          190.0
+        ],
+        "size": [
+          50.0,
+          79.5,
+          102.0
+        ]
+      },
+      "color": [
+        0.14,
+        0.16,
+        0.19,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/10_Motor_Pod_Cover.stl"
+    },
+    {
+      "name": "11_TPU_Motor_Pod_Gasket",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 3995.366,
+      "bbox": {
+        "min": [
+          40.0,
+          -81.5,
+          88.0
+        ],
+        "max": [
+          42.0,
+          -2.0,
+          190.0
+        ],
+        "size": [
+          2.0,
+          79.5,
+          102.0
+        ]
+      },
+      "color": [
+        0.95,
+        0.34,
+        0.05,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/11_TPU_Motor_Pod_Gasket.stl"
+    },
+    {
+      "name": "12_Electronics_Bay_Housing",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 107066.098,
+      "bbox": {
+        "min": [
+          -52.0,
+          -122.0,
+          80.0
+        ],
+        "max": [
+          52.0,
+          -82.0,
+          192.0
+        ],
+        "size": [
+          104.0,
+          40.0,
+          112.0
+        ]
+      },
+      "color": [
+        0.26,
+        0.3,
+        0.35,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/12_Electronics_Bay_Housing.stl"
+    },
+    {
+      "name": "13_TPU_Electronics_Gasket",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 4563.658,
+      "bbox": {
+        "min": [
+          -51.5,
+          -124.5,
+          80.5
+        ],
+        "max": [
+          51.5,
+          -122.0,
+          191.5
+        ],
+        "size": [
+          103.0,
+          2.5,
+          111.0
+        ]
+      },
+      "color": [
+        0.95,
+        0.34,
+        0.05,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/13_TPU_Electronics_Gasket.stl"
+    },
+    {
+      "name": "14_Electronics_Bay_Lid",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 58058.416,
+      "bbox": {
+        "min": [
+          -52.0,
+          -129.5,
+          80.0
+        ],
+        "max": [
+          52.0,
+          -124.5,
+          192.0
+        ],
+        "size": [
+          104.0,
+          5.0,
+          112.0
+        ]
+      },
+      "color": [
+        0.14,
+        0.16,
+        0.19,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/14_Electronics_Bay_Lid.stl"
+    },
+    {
+      "name": "15_Upper_Funnel_Bayonet",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 199346.241,
+      "bbox": {
+        "min": [
+          -76.0,
+          -118.0,
+          194.0
+        ],
+        "max": [
+          76.0,
+          34.0,
+          270.0
+        ],
+        "size": [
+          152.0,
+          152.0,
+          76.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.81,
+        0.84,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/15_Upper_Funnel_Bayonet.stl"
+    },
+    {
+      "name": "16_Sloped_Rain_Hood",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 261782.722,
+      "bbox": {
+        "min": [
+          -84.0,
+          -126.0,
+          182.645
+        ],
+        "max": [
+          84.0,
+          122.0,
+          269.355
+        ],
+        "size": [
+          168.0,
+          248.0,
+          86.71
+        ]
+      },
+      "color": [
+        0.14,
+        0.16,
+        0.19,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/16_Sloped_Rain_Hood.stl"
+    },
+    {
+      "name": "17_TPU_Hopper_Seal",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 3153.154,
+      "bbox": {
+        "min": [
+          -71.2,
+          -113.2,
+          256.0
+        ],
+        "max": [
+          71.2,
+          29.2,
+          258.4
+        ],
+        "size": [
+          142.4,
+          142.4,
+          2.4
+        ]
+      },
+      "color": [
+        0.95,
+        0.34,
+        0.05,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/17_TPU_Hopper_Seal.stl"
+    },
+    {
+      "name": "18_Hopper_2L_Clear",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 183195.648,
+      "bbox": {
+        "min": [
+          -71.0,
+          -115.134,
+          258.4
+        ],
+        "max": [
+          71.343,
+          29.0,
+          398.0
+        ],
+        "size": [
+          142.343,
+          144.134,
+          139.6
+        ]
+      },
+      "color": [
+        0.85,
+        0.93,
+        0.98,
+        0.35
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/18_Hopper_2L_Clear.stl"
+    },
+    {
+      "name": "19_TPU_Lid_Gasket",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 2934.499,
+      "bbox": {
+        "min": [
+          -70.9,
+          -112.9,
+          398.0
+        ],
+        "max": [
+          70.9,
+          28.9,
+          400.4
+        ],
+        "size": [
+          141.8,
+          141.8,
+          2.4
+        ]
+      },
+      "color": [
+        0.95,
+        0.34,
+        0.05,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/19_TPU_Lid_Gasket.stl"
+    },
+    {
+      "name": "20_Hopper_Weatherproof_Lid",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 267761.557,
+      "bbox": {
+        "min": [
+          -78.0,
+          -120.0,
+          386.0
+        ],
+        "max": [
+          78.0,
+          36.0,
+          423.5
+        ],
+        "size": [
+          156.0,
+          156.0,
+          37.5
+        ]
+      },
+      "color": [
+        0.14,
+        0.16,
+        0.19,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/20_Hopper_Weatherproof_Lid.stl"
+    },
+    {
+      "name": "21_Desiccant_Basket",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 13046.249,
+      "bbox": {
+        "min": [
+          -28.0,
+          -70.0,
+          377.9
+        ],
+        "max": [
+          28.0,
+          -14.0,
+          399.9
+        ],
+        "size": [
+          56.0,
+          56.0,
+          22.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.81,
+        0.84,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/21_Desiccant_Basket.stl"
+    },
+    {
+      "name": "Ref_Stainless_Bowl",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 38902.996,
+      "bbox": {
+        "min": [
+          -70.0,
+          -22.0,
+          24.0
+        ],
+        "max": [
+          70.0,
+          118.0,
+          54.0
+        ],
+        "size": [
+          140.0,
+          140.0,
+          30.0
+        ]
+      },
+      "color": [
+        0.75,
+        0.78,
+        0.81,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_Stainless_Bowl.stl"
+    },
+    {
+      "name": "Ref_AntMoat_Water",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 144320.76,
+      "bbox": {
+        "min": [
+          -107.5,
+          -103.5,
+          5.0
+        ],
+        "max": [
+          107.5,
+          135.5,
+          17.0
+        ],
+        "size": [
+          215.0,
+          239.0,
+          12.0
+        ]
+      },
+      "color": [
+        0.12,
+        0.68,
+        0.88,
+        0.55
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_AntMoat_Water.stl"
+    },
+    {
+      "name": "Ref_Shaft_8mm_D",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 4649.174,
+      "bbox": {
+        "min": [
+          -44.0,
+          -46.0,
+          148.007
+        ],
+        "max": [
+          56.0,
+          -39.0,
+          155.993
+        ],
+        "size": [
+          100.0,
+          7.0,
+          7.986
+        ]
+      },
+      "color": [
+        0.75,
+        0.78,
+        0.81,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_Shaft_8mm_D.stl"
+    },
+    {
+      "name": "Ref_Bearing_608ZZ_Left",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 2291.258,
+      "bbox": {
+        "min": [
+          -44.8,
+          -53.0,
+          141.0
+        ],
+        "max": [
+          -37.8,
+          -31.0,
+          163.0
+        ],
+        "size": [
+          7.0,
+          22.0,
+          22.0
+        ]
+      },
+      "color": [
+        0.75,
+        0.78,
+        0.81,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_Bearing_608ZZ_Left.stl"
+    },
+    {
+      "name": "Ref_Bearing_608ZZ_Right",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 2291.258,
+      "bbox": {
+        "min": [
+          33.2,
+          -53.0,
+          141.0
+        ],
+        "max": [
+          40.2,
+          -31.0,
+          163.0
+        ],
+        "size": [
+          7.0,
+          22.0,
+          22.0
+        ]
+      },
+      "color": [
+        0.75,
+        0.78,
+        0.81,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_Bearing_608ZZ_Right.stl"
+    },
+    {
+      "name": "Ref_N20_Shaft",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 81.593,
+      "bbox": {
+        "min": [
+          44.5,
+          -70.193,
+          123.807
+        ],
+        "max": [
+          57.5,
+          -67.693,
+          126.807
+        ],
+        "size": [
+          13.0,
+          2.5,
+          3.0
+        ]
+      },
+      "color": [
+        0.75,
+        0.78,
+        0.81,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_N20_Shaft.stl"
+    },
+    {
+      "name": "Ref_N20_Gearbox",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1200.0,
+      "bbox": {
+        "min": [
+          57.5,
+          -74.693,
+          120.307
+        ],
+        "max": [
+          67.5,
+          -62.693,
+          130.307
+        ],
+        "size": [
+          10.0,
+          12.0,
+          10.0
+        ]
+      },
+      "color": [
+        0.82,
+        0.62,
+        0.2,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_N20_Gearbox.stl"
+    },
+    {
+      "name": "Ref_N20_MotorCan",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1920.0,
+      "bbox": {
+        "min": [
+          67.5,
+          -74.693,
+          120.307
+        ],
+        "max": [
+          83.5,
+          -62.693,
+          130.307
+        ],
+        "size": [
+          16.0,
+          12.0,
+          10.0
+        ]
+      },
+      "color": [
+        0.75,
+        0.78,
+        0.81,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_N20_MotorCan.stl"
+    },
+    {
+      "name": "Ref_N20_Endcap",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 247.5,
+      "bbox": {
+        "min": [
+          83.5,
+          -74.193,
+          120.807
+        ],
+        "max": [
+          86.0,
+          -63.193,
+          129.807
+        ],
+        "size": [
+          2.5,
+          11.0,
+          9.0
+        ]
+      },
+      "color": [
+        0.1,
+        0.1,
+        0.12,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_N20_Endcap.stl"
+    },
+    {
+      "name": "Ref_Index_Magnet_1",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 39.27,
+      "bbox": {
+        "min": [
+          52.0,
+          -24.5,
+          149.5
+        ],
+        "max": [
+          54.0,
+          -19.5,
+          154.5
+        ],
+        "size": [
+          2.0,
+          5.0,
+          5.0
+        ]
+      },
+      "color": [
+        0.75,
+        0.78,
+        0.81,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_Index_Magnet_1.stl"
+    },
+    {
+      "name": "Ref_Index_Magnet_2",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 39.27,
+      "bbox": {
+        "min": [
+          52.0,
+          -34.5,
+          166.821
+        ],
+        "max": [
+          54.0,
+          -29.5,
+          171.821
+        ],
+        "size": [
+          2.0,
+          5.0,
+          5.0
+        ]
+      },
+      "color": [
+        0.75,
+        0.78,
+        0.81,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_Index_Magnet_2.stl"
+    },
+    {
+      "name": "Ref_Index_Magnet_3",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 39.27,
+      "bbox": {
+        "min": [
+          52.0,
+          -54.5,
+          166.821
+        ],
+        "max": [
+          54.0,
+          -49.5,
+          171.821
+        ],
+        "size": [
+          2.0,
+          5.0,
+          5.0
+        ]
+      },
+      "color": [
+        0.75,
+        0.78,
+        0.81,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_Index_Magnet_3.stl"
+    },
+    {
+      "name": "Ref_Index_Magnet_4",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 39.27,
+      "bbox": {
+        "min": [
+          52.0,
+          -64.5,
+          149.5
+        ],
+        "max": [
+          54.0,
+          -59.5,
+          154.5
+        ],
+        "size": [
+          2.0,
+          5.0,
+          5.0
+        ]
+      },
+      "color": [
+        0.75,
+        0.78,
+        0.81,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_Index_Magnet_4.stl"
+    },
+    {
+      "name": "Ref_Index_Magnet_5",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 39.27,
+      "bbox": {
+        "min": [
+          52.0,
+          -54.5,
+          132.179
+        ],
+        "max": [
+          54.0,
+          -49.5,
+          137.179
+        ],
+        "size": [
+          2.0,
+          5.0,
+          5.0
+        ]
+      },
+      "color": [
+        0.75,
+        0.78,
+        0.81,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_Index_Magnet_5.stl"
+    },
+    {
+      "name": "Ref_Index_Magnet_6",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 39.27,
+      "bbox": {
+        "min": [
+          52.0,
+          -34.5,
+          132.179
+        ],
+        "max": [
+          54.0,
+          -29.5,
+          137.179
+        ],
+        "size": [
+          2.0,
+          5.0,
+          5.0
+        ]
+      },
+      "color": [
+        0.75,
+        0.78,
+        0.81,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_Index_Magnet_6.stl"
+    },
+    {
+      "name": "Ref_Hall_Sensor_PCB",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 280.0,
+      "bbox": {
+        "min": [
+          59.0,
+          -29.0,
+          147.0
+        ],
+        "max": [
+          61.0,
+          -15.0,
+          157.0
+        ],
+        "size": [
+          2.0,
+          14.0,
+          10.0
+        ]
+      },
+      "color": [
+        0.06,
+        0.24,
+        0.58,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_Hall_Sensor_PCB.stl"
+    },
+    {
+      "name": "Ref_Battery_Holder_2x18650",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 20088.0,
+      "bbox": {
+        "min": [
+          -45.0,
+          -109.0,
+          107.0
+        ],
+        "max": [
+          -3.0,
+          -87.0,
+          185.0
+        ],
+        "size": [
+          42.0,
+          22.0,
+          78.0
+        ]
+      },
+      "color": [
+        0.1,
+        0.1,
+        0.12,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_Battery_Holder_2x18650.stl"
+    },
+    {
+      "name": "Ref_Cell_18650_1",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 16540.485,
+      "bbox": {
+        "min": [
+          -42.8,
+          -108.0,
+          113.5
+        ],
+        "max": [
+          -24.8,
+          -90.0,
+          178.5
+        ],
+        "size": [
+          18.0,
+          18.0,
+          65.0
+        ]
+      },
+      "color": [
+        0.12,
+        0.48,
+        0.86,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_Cell_18650_1.stl"
+    },
+    {
+      "name": "Ref_Cell_18650_2",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 16540.485,
+      "bbox": {
+        "min": [
+          -23.2,
+          -108.0,
+          113.5
+        ],
+        "max": [
+          -5.2,
+          -90.0,
+          178.5
+        ],
+        "size": [
+          18.0,
+          18.0,
+          65.0
+        ]
+      },
+      "color": [
+        0.12,
+        0.48,
+        0.86,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_Cell_18650_2.stl"
+    },
+    {
+      "name": "Ref_BMS_USBC_Board",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 2240.0,
+      "bbox": {
+        "min": [
+          -38.0,
+          -94.5,
+          86.0
+        ],
+        "max": [
+          -10.0,
+          -89.5,
+          102.0
+        ],
+        "size": [
+          28.0,
+          5.0,
+          16.0
+        ]
+      },
+      "color": [
+        0.08,
+        0.45,
+        0.22,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_BMS_USBC_Board.stl"
+    },
+    {
+      "name": "Ref_ESP32_MCU",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 8736.0,
+      "bbox": {
+        "min": [
+          10.0,
+          -96.0,
+          132.0
+        ],
+        "max": [
+          38.0,
+          -90.0,
+          184.0
+        ],
+        "size": [
+          28.0,
+          6.0,
+          52.0
+        ]
+      },
+      "color": [
+        0.06,
+        0.24,
+        0.58,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_ESP32_MCU.stl"
+    },
+    {
+      "name": "Ref_DS3231_RTC",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 4356.0,
+      "bbox": {
+        "min": [
+          4.0,
+          -99.0,
+          95.0
+        ],
+        "max": [
+          26.0,
+          -90.0,
+          117.0
+        ],
+        "size": [
+          22.0,
+          9.0,
+          22.0
+        ]
+      },
+      "color": [
+        0.06,
+        0.24,
+        0.58,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_DS3231_RTC.stl"
+    },
+    {
+      "name": "Ref_DRV8833_Driver",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1800.0,
+      "bbox": {
+        "min": [
+          29.0,
+          -95.0,
+          96.0
+        ],
+        "max": [
+          47.0,
+          -90.0,
+          116.0
+        ],
+        "size": [
+          18.0,
+          5.0,
+          20.0
+        ]
+      },
+      "color": [
+        0.68,
+        0.1,
+        0.12,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_DRV8833_Driver.stl"
+    },
+    {
+      "name": "Ref_PG7_Cable_Gland",
+      "category": "reference",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1870.379,
+      "bbox": {
+        "min": [
+          25.9,
+          -108.1,
+          68.0
+        ],
+        "max": [
+          38.1,
+          -95.9,
+          84.0
+        ],
+        "size": [
+          12.2,
+          12.2,
+          16.0
+        ]
+      },
+      "color": [
+        0.1,
+        0.1,
+        0.12,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/Ref_PG7_Cable_Gland.stl"
+    }
+  ]
+}
