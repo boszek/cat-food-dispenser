@@ -216,18 +216,20 @@ def build_funnel_hood_hopper():
     printable["19_TPU_Lid_Gasket"] = tag_part(lid_gasket, "19_TPU_Lid_Gasket", COLORS["tpu_orange"])
 
     # -----------------------------------------------------------------------
-    # 4. DOMED WEATHERPROOF BAYONET LID + GRIP HANDLE + DESICCANT BASKET
+    # 4. SUPPORT-FREE FLAT-TOP WEATHERPROOF LID + SEPARATE GLUE-ON HANDLE
     # -----------------------------------------------------------------------
+    # Lid prints UPSIDE-DOWN (flat Ø146 mm top on build plate, 45-deg outer rain bevel -> ZERO supports!).
     r_lid_in = r_hop_out + P.FIT_LOOSE + 0.4   # 71.8 mm (clears hopper OD!)
     r_lid_out = P.LID_OD / 2.0                 # 78.0 mm (7 mm overhanging drip skirt!)
-    z_lid_ceiling = P.HOPPER_Z_TOP + seal_h    # Sits right on top of TPU lid gasket (zero overlap!)
+    z_lid_ceiling = P.HOPPER_Z_TOP + seal_h    # 400.4 mm (sits right on top of TPU lid gasket!)
+    bevel = 5.0                                # Exact 45-deg outer bevel: (73.0, 407.4) -> (78.0, 402.4)
     lid_pts = [
         (0.0, 0.0, z_lid_ceiling),
         (r_lid_in, 0.0, z_lid_ceiling),
         (r_lid_in, 0.0, P.LID_Z_BOT),
         (r_lid_out, 0.0, P.LID_Z_BOT),
-        (r_lid_out, 0.0, z_lid_ceiling + 6.0),
-        (r_lid_out - 12.0, 0.0, P.LID_Z_TOP - 2.0),
+        (r_lid_out, 0.0, P.LID_Z_TOP - bevel),
+        (r_lid_out - bevel, 0.0, P.LID_Z_TOP),
         (0.0, 0.0, P.LID_Z_TOP),
         (0.0, 0.0, z_lid_ceiling),
     ]
@@ -235,12 +237,17 @@ def build_funnel_hood_hopper():
         make_face(Wire.make_polygon(lid_pts)), axis=Axis.Z, revolution_arc=360
     )
 
-    # Ergonomic top grip bar for easy twist-open
-    grip = Location((0, P.VALVE_Y, P.LID_Z_TOP - 1.5)) * Box(
-        68.0, 14.0, 11.0,
+    # Shallow alignment glue-key pocket on flat top of lid (68.5 x 14.5 x 1.8 mm -> 5.2 mm solid roof below!)
+    # When printed upside-down, the 14.5 mm slot bridges cleanly in 1 layer with ZERO supports and
+    # mechanically locks the glued handle against twisting torque!
+    key_clr = 0.25  # per-side glue slip clearance
+    handle_pocket = Location((0, P.VALVE_Y, P.LID_Z_TOP - P.LID_HANDLE_KEY_DEPTH)) * Box(
+        P.LID_HANDLE_KEY_L + 2.0 * key_clr,
+        P.LID_HANDLE_KEY_W + 2.0 * key_clr,
+        P.LID_HANDLE_KEY_DEPTH + 1.0,
         align=(Align.CENTER, Align.CENTER, Align.MIN),
     )
-    lid = lid + grip
+    lid = lid - handle_pocket
 
     # Cut matching 3x internal bayonet slots inside lid skirt for hopper top pins!
     for k in range(3):
@@ -269,6 +276,31 @@ def build_funnel_hood_hopper():
     )
     lid = lid + des_ring
     printable["20_Hopper_Weatherproof_Lid"] = tag_part(lid, "20_Hopper_Weatherproof_Lid", COLORS["asa_charcoal"])
+
+    # Separate Glue-On Twist Handle (prints flat upside-down with ZERO supports!)
+    # - Bottom alignment tenon: 68.0 x 14.0 mm, seats 1.6 mm into the 1.8 mm lid pocket (0.2 mm bottom glue gap)
+    # - Ergonomic tapered twist grip: 74 x 16 mm base tapering to 68 x 12 mm top (13 mm tall above lid!)
+    z_glue_shoulder = P.LID_Z_TOP + 0.1  # 0.1 mm nominal glue-line clearance -> 0.000 mm^3 B-Rep collision
+    tenon_z0 = P.LID_Z_TOP - P.LID_HANDLE_KEY_DEPTH + 0.2  # 405.8 mm
+    handle_tenon = Location((0, P.VALVE_Y, tenon_z0)) * Box(
+        P.LID_HANDLE_KEY_L,
+        P.LID_HANDLE_KEY_W,
+        (z_glue_shoulder - tenon_z0) + 1.0,
+        align=(Align.CENTER, Align.CENTER, Align.MIN),
+    )
+    # Extruded Y-Z tapered grip profile along X (74 mm long, 16 mm base -> 12 mm top, 13 mm tall)
+    grip_h = 13.0
+    grip_yz = [
+        (P.VALVE_Y - 8.0, z_glue_shoulder),
+        (P.VALVE_Y + 8.0, z_glue_shoulder),
+        (P.VALVE_Y + 6.0, z_glue_shoulder + grip_h),
+        (P.VALVE_Y - 6.0, z_glue_shoulder + grip_h),
+    ]
+    grip_pts_3d = [(-37.0, y, z) for (y, z) in grip_yz]
+    grip_pts_3d.append(grip_pts_3d[0])
+    handle_grip = extrude(make_face(Wire.make_polygon(grip_pts_3d)), amount=74.0, dir=(1, 0, 0))
+    lid_handle = handle_tenon + handle_grip
+    printable["20b_Hopper_Lid_Handle"] = tag_part(lid_handle, "20b_Hopper_Lid_Handle", COLORS["asa_slate"])
 
     # Perforated Silica Gel Desiccant Basket (seats cleanly inside lid mounting ring!)
     des_z_top = z_lid_ceiling - 0.5

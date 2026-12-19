@@ -105,15 +105,21 @@ BEARING_SEAT_D = BEARING_OD + FIT_CLOSE  # 22.15 mm
 # 8 mm D-Shaft (positive torque transmission — no slipping!)
 SHAFT_D = 8.0
 SHAFT_FLAT_DEPTH = 1.0        # 7.0 mm across flat
-SHAFT_X_MIN = -44.0           # Seated inside -X cap 608ZZ bearing (X=-45..-38)
+SHAFT_X_MIN = -44.0           # Passes through -X cap 608ZZ bearing (X=-37.5..-30.5) into blind relief (-45)
 SHAFT_X_MAX = 56.0            # Extends through +X 608ZZ bearing & 48T driven gear
 
-# TPU 95A 6-Vane Rotary Star Valve Rotor
-ROTOR_HUB_R = 13.0
-ROTOR_TIP_R = VALVE_R_IN - 0.35  # 33.65 mm (0.35 mm wipe clearance)
-ROTOR_LEN_X = VALVE_LEN_X - 1.4  # 58.6 mm (0.7 mm axial clearance per side)
-ROTOR_VANES = 6
-ROTOR_VANE_T = 3.2
+# TPU 95A 5-Vane Split-Finger "Comb" Rotary Star Valve (Option 1B — anti-jam for 11 mm kibble)
+ROTOR_HUB_R = 9.5               # Compact hub -> +25% deeper pockets for 11 mm pellets
+ROTOR_ROOT_JOIN_R = 13.5        # Solid axial join collar at base of comb fingers
+ROTOR_ROOT_R = 13.0             # Start of tapered flexible vane section
+ROTOR_TIP_R = VALVE_R_IN - 1.0  # 33.0 mm (1.0 mm radial wall clearance)
+ROTOR_LEN_X = VALVE_LEN_X - 1.6  # 58.4 mm (0.8 mm axial clearance per side)
+ROTOR_VANES = 5                 # 72-deg spacing (seals 86-deg housing arc with 14-deg overlap)
+ROTOR_VANE_T_ROOT = 2.2         # Tapered root thickness
+ROTOR_VANE_T_TIP = 1.2          # Flexible tip thickness
+ROTOR_SWEEP_DEG = 30.0          # Trailing backward sweep deflects pellets upward out of pinch
+ROTOR_COMB_FINGERS = 5          # 5 independent axial fingers (~9.92 mm wide) per vane
+ROTOR_COMB_GAP_W = 2.2          # Axial comb slot width between fingers
 
 # Rotor Access Cap (-X removable cleaning cover, stays strictly Y > -82 mm!)
 CAP_X_FACE = -HOUSING_W / 2.0  # -40.0 mm
@@ -121,7 +127,7 @@ CAP_T = 10.0                   # X = -50 .. -40 mm
 CAP_BOLT_OFFSET = 30.0         # 4x M3 bolts at (VALVE_Y +- 30, VALVE_Z +- 30) -> Y=-72..-12!
 
 # ---------------------------------------------------------------------------
-# 4. Drivetrain (+X Side): N20 Geared Motor + 4:1 True Involute Spur Gears
+# 4. Drivetrain (+X Side): Chihai GM16-050 Gearmotor + 4:1 True Involute Gears
 # ---------------------------------------------------------------------------
 GEAR_MODULE = 1.25
 GEAR_PRESSURE_ANGLE = 20.0
@@ -133,20 +139,30 @@ GEAR_DRIVEN_TEETH = 48         # Pitch R = 30.0 mm, Tip R = 31.25 mm
 GEAR_PINION_TEETH = 12         # Pitch R = 7.5 mm, Tip R = 8.75 mm
 GEAR_CENTER_DIST = GEAR_MODULE * (GEAR_DRIVEN_TEETH + GEAR_PINION_TEETH) / 2.0 + 0.25  # 37.75 mm
 
-# Position N20 pinion at 225 deg (below-rear of valve center) so pinion & motor
+# Position pinion at 225 deg (below-rear of valve center) so pinion & motor
 # stay strictly Y > -81.5 mm (zero collision with rear electronics bay at Y=-82!)
 PINION_ANGLE_DEG = 225.0
 PINION_Y = VALVE_Y + GEAR_CENTER_DIST * math.cos(math.radians(PINION_ANGLE_DEG))  # -68.69 mm
 PINION_Z = VALVE_Z + GEAR_CENTER_DIST * math.sin(math.radians(PINION_ANGLE_DEG))  # 125.31 mm
 
-# N20 Motor physical dimensions (12 x 10 mm gearbox + can)
+# Chihai GM16-050 High-Torque Geared Motor dimensions (same 3 mm D-shaft as N20)
 N20_SHAFT_D = 3.0
 N20_SHAFT_FLAT = 0.5           # 2.5 mm across flat
-N20_W_Y = 12.0
-N20_H_Z = 10.0
-N20_GEARBOX_L = 10.0
-N20_CAN_L = 16.0
-N20_X_FACE = GEAR_X_CENTER + GEAR_T / 2.0 + 3.5  # X = +57.5 mm (gearbox front face)
+GM16_OD = 15.5
+GM16_FLAT_W = 12.1             # Width across flat sides of 050 can (oriented along Y)
+GM16_GB_LEN = 11.0             # Gearbox length
+GM16_CAN_LEN = 26.9            # Motor can length
+GM16_PILOT_D = 4.0             # Front pilot boss OD
+GM16_PILOT_H = 1.5             # Front pilot boss height
+GM16_SHAFT_LEN = 10.0          # Output D-shaft length from gearbox face
+GM16_M2_SPACING = 9.0          # 2x M2.0 mounting hole spacing (+-4.5 mm)
+GM16_REAR_BOSS_D = 4.7
+GM16_REAR_BOSS_L = 1.9
+GM16_REAR_SHAFT_D = 1.5
+GM16_REAR_SHAFT_L = 7.0
+GM16_PLATE_X_MIN = GEAR_X_CENTER + GEAR_T / 2.0 + 0.4  # X = +54.4 mm (0.4 mm clear of pinion)
+GM16_PLATE_T = 3.0                                      # X = +54.4 .. +57.4 mm
+GM16_X_FACE = GM16_PLATE_X_MIN + GM16_PLATE_T           # X = +57.4 mm (rear shaft reaches +102.3 mm)
 
 # Hall Sensor & 6 Index Magnets (5x2 mm neodymium discs on driven gear +X face)
 MAGNET_D = 5.0
@@ -156,13 +172,13 @@ HALL_PCB_X = GEAR_X_CENTER + GEAR_T / 2.0 + 5.0  # X = +59 mm (5 mm from gear fa
 HALL_PCB_Y = VALVE_Y + MAGNET_RING_R             # Directly over +Y magnet position (-22 mm)
 HALL_PCB_Z = VALVE_Z
 
-# Weatherproof Motor Pod Cover (+X side, stays strictly Y >= -81.5 mm!)
+# Extended Weatherproof Motor Pod Cover (+X side, clears 65 mm deep GM16-050 + wires!)
 POD_X_START = HOUSING_W / 2.0  # +40.0 mm
-POD_DEPTH_X = 52.0             # X = +40 .. +92 mm (clears N20 endcap at X=86.5 mm!)
+POD_DEPTH_X = 72.0             # X = +40 .. +112 mm (inner wall X=+108.5 -> 68.5 mm internal depth, flush w/ base!)
 POD_WALL_T = 3.5
 POD_Y_MIN = -81.5              # 0.5 mm clear of rear Electronics Bay front (Y=-82.0)!
-POD_Y_MAX = -2.0               # Covers driven gear (-10.75) & Hall bracket cleanly
-POD_Z_MIN = 88.0               # Clears pinion, N20 bracket, lower bolts & wire conduit
+POD_Y_MAX = -2.0               # Covers driven gear (-10.75) & Hall boss cleanly
+POD_Z_MIN = 88.0               # Clears pinion, GM16 mount, lower bolts & wire conduit
 POD_Z_MAX = 190.0              # Clears driven gear top (183.25)
 
 # ---------------------------------------------------------------------------
@@ -219,9 +235,12 @@ HOOD_Z_FRONT_TOP = 224.0       # -> 164 mm underside clearance above bowl rim (5
 HOOD_T = 6.0
 HOOD_CHEEK_DROP = 44.0         # Side wind/rain cheek shields (still >= 120 mm cat headroom!)
 
-# Weatherproof Domed Lid + Desiccant Basket
+# Support-Free Flat-Top Weatherproof Lid + Separate Glue-On Handle + Desiccant Basket
 LID_OD = 156.0                 # Overhangs hopper OD (142 mm) by 7 mm all around
 LID_Z_BOT = HOPPER_Z_TOP - 12.0  # 386.0 mm (skirts 12 mm down over hopper rim)
-LID_Z_TOP = HOPPER_Z_TOP + 16.0  # 414.0 mm
+LID_Z_TOP = HOPPER_Z_TOP + 9.4   # 407.4 mm (7.0 mm solid roof; 45-deg bevel -> zero supports upside-down!)
+LID_HANDLE_KEY_L = 68.0        # Alignment tenon length (pocket = +0.5 mm clearance)
+LID_HANDLE_KEY_W = 14.0        # Alignment tenon width (pocket = +0.5 mm clearance)
+LID_HANDLE_KEY_DEPTH = 1.8     # Glue alignment recess depth in lid roof
 DESICCANT_OD = 56.0
 DESICCANT_H = 22.0

@@ -314,53 +314,118 @@ def build_body_and_valve():
             )
             cap = (cap + ear) - bolt
 
-    # Precision 608ZZ bearing pocket on inside of cap (X = -45 .. -37.5 mm, leaves 5 mm outer wall!)
+    # Open 608ZZ bearing pocket on INSIDE (+X) face of cap (X = -37.6 .. -30.4 mm, depth 7.2 mm)
+    # Keeps exterior -X face (X = -50 .. -45 mm) 100% solid & weatherproof while letting the
+    # 608ZZ bearing press straight in from the open +X face with zero supports!
     cap_bearing_seat = (
+        Location((-37.6, P.VALVE_Y, P.VALVE_Z))
+        * Rotation(0, 90, 0)
+        * Cylinder(radius=P.BEARING_SEAT_D / 2.0, height=8.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    )
+    # Blind Ø12 mm shaft & inner-race relief behind the bearing (X = -45.0 .. -37.0 mm)
+    # Clears the 8 mm D-shaft tail (SHAFT_X_MIN = -44.0 mm) and lets the bearing inner race spin free
+    # while leaving a crisp outer-race stop shoulder at X = -37.6 mm and 5 mm solid outer wall.
+    cap_shaft_clr = (
         Location((-45.0, P.VALVE_Y, P.VALVE_Z))
         * Rotation(0, 90, 0)
-        * Cylinder(radius=P.BEARING_SEAT_D / 2.0, height=P.BEARING_W + 0.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    )
-    # Shaft clearance bore through cap inner plug (X = -38 .. -29 mm)
-    cap_shaft_clr = (
-        Location((-38.5, P.VALVE_Y, P.VALVE_Z))
-        * Rotation(0, 90, 0)
-        * Cylinder(radius=6.0, height=10.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        * Cylinder(radius=6.0, height=8.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
     )
     cap = cap - cap_bearing_seat - cap_shaft_clr
     printable["04_Rotor_Access_Cap"] = tag_part(cap, "04_Rotor_Access_Cap", COLORS["asa_charcoal"])
 
     # -----------------------------------------------------------------------
-    # 3. TPU 95A 6-VANE ROTARY STAR VALVE (Keyed 8 mm D-Bore — Zero Slipping!)
+    # 3. TPU 95A 5-VANE SPLIT-FINGER "COMB" ROTARY STAR VALVE (Option 1B)
     # -----------------------------------------------------------------------
-    pts_yz = []
-    step = 2.0 * math.pi / P.ROTOR_VANES
-    r_hub = P.ROTOR_HUB_R
-    r_tip = P.ROTOR_TIP_R
-    r_mid = (r_hub + r_tip) * 0.56
-    for i in range(P.ROTOR_VANES):
-        a0 = i * step
-        # Hub arc
-        for s in range(4):
-            a = a0 + step * (0.08 + 0.16 * s / 3.0)
-            pts_yz.append((r_hub * math.cos(a), r_hub * math.sin(a)))
-        # Curved flexible wiper vane
-        a_r1 = a0 + step * 0.28
-        a_m1 = a0 + step * 0.30
-        a_t1 = a0 + step * 0.37
-        a_t2 = a0 + step * 0.44
-        a_m2 = a0 + step * 0.38
-        a_r2 = a0 + step * 0.40
-        pts_yz.append((r_hub * math.cos(a_r1), r_hub * math.sin(a_r1)))
-        pts_yz.append((r_mid * math.cos(a_m1), r_mid * math.sin(a_m1)))
-        pts_yz.append((r_tip * math.cos(a_t1), r_tip * math.sin(a_t1)))
-        pts_yz.append((r_tip * math.cos(a_t2), r_tip * math.sin(a_t2)))
-        pts_yz.append((r_mid * math.cos(a_m2), r_mid * math.sin(a_m2)))
-        pts_yz.append((r_hub * math.cos(a_r2), r_hub * math.sin(a_r2)))
+    # Physically verified with 11 mm kibble: 5 backward-swept (30 deg) tapered vanes
+    # sliced axially into 5 independent flexible comb fingers (~9.92 mm wide, 2.2 mm slots)
+    # joined at a compact R=9.5..13.5 mm hub with keyed 8.25 mm D-bore.
+    def _comb_vane_polygon_yz(base_angle_rad: float, n_steps: int = 18) -> list[tuple[float, float]]:
+        r_start = P.ROTOR_HUB_R - 1.2
+        r_tip_center = P.ROTOR_TIP_R - P.ROTOR_VANE_T_TIP / 2.0
+        radii = [r_start + (r_tip_center - r_start) * i / n_steps for i in range(n_steps + 1)]
 
-    # Extrude centered on X=0, then subtract keyed 8.2 mm D-bore!
-    rotor_pts_3d = [(-P.ROTOR_LEN_X / 2.0, P.VALVE_Y + y, P.VALVE_Z + z) for (y, z) in pts_yz]
-    rotor_pts_3d.append(rotor_pts_3d[0])
-    rotor = extrude(make_face(Wire.make_polygon(rotor_pts_3d)), amount=P.ROTOR_LEN_X, dir=(1, 0, 0))
+        def sweep_rad(r: float) -> float:
+            if r <= P.ROTOR_ROOT_R:
+                return 0.0
+            u = (r - P.ROTOR_ROOT_R) / (P.ROTOR_TIP_R - P.ROTOR_ROOT_R)
+            return math.radians(P.ROTOR_SWEEP_DEG) * (0.45 * u + 0.55 * u * u)
+
+        def half_thick(r: float) -> float:
+            if r <= P.ROTOR_ROOT_R:
+                v = max(0.0, (P.ROTOR_ROOT_R - r) / (P.ROTOR_ROOT_R - P.ROTOR_HUB_R))
+                return 0.5 * (P.ROTOR_VANE_T_ROOT + 1.2 * min(1.0, v))
+            u = (r - P.ROTOR_ROOT_R) / (P.ROTOR_TIP_R - P.ROTOR_ROOT_R)
+            return 0.5 * (P.ROTOR_VANE_T_ROOT + (P.ROTOR_VANE_T_TIP - P.ROTOR_VANE_T_ROOT) * u)
+
+        center_pts = [
+            (r * math.cos(base_angle_rad + sweep_rad(r)), r * math.sin(base_angle_rad + sweep_rad(r)))
+            for r in radii
+        ]
+        leading_pts, trailing_pts = [], []
+        for idx, r in enumerate(radii):
+            cy, cz = center_pts[idx]
+            if idx == 0:
+                ty, tz = center_pts[1][0] - cy, center_pts[1][1] - cz
+            elif idx == len(radii) - 1:
+                ty, tz = cy - center_pts[-2][0], cz - center_pts[-2][1]
+            else:
+                ty = center_pts[idx + 1][0] - center_pts[idx - 1][0]
+                tz = center_pts[idx + 1][1] - center_pts[idx - 1][1]
+            tlen = math.hypot(ty, tz)
+            ty, tz = ty / tlen, tz / tlen
+            ny, nz = tz, -ty
+            ht = half_thick(r)
+            leading_pts.append((cy + ht * ny, cz + ht * nz))
+            trailing_pts.append((cy - ht * ny, cz - ht * nz))
+
+        cy_end, cz_end = center_pts[-1]
+        ty_end, tz_end = cy_end - center_pts[-2][0], cz_end - center_pts[-2][1]
+        tlen_end = math.hypot(ty_end, tz_end)
+        ty_end, tz_end = ty_end / tlen_end, tz_end / tlen_end
+        ny_end, nz_end = tz_end, -ty_end
+        tip_r_cap = P.ROTOR_VANE_T_TIP / 2.0
+        tip_arc = []
+        for k in range(1, 6):
+            phi = math.pi * k / 6.0
+            py = cy_end + tip_r_cap * (math.cos(phi) * ny_end + math.sin(phi) * ty_end)
+            pz = cz_end + tip_r_cap * (math.cos(phi) * nz_end + math.sin(phi) * tz_end)
+            pr = math.hypot(py, pz)
+            if pr > P.ROTOR_TIP_R - 0.01:
+                sc = (P.ROTOR_TIP_R - 0.01) / pr
+                py, pz = py * sc, pz * sc
+            tip_arc.append((py, pz))
+
+        poly = leading_pts + tip_arc + list(reversed(trailing_pts))
+        poly.append(poly[0])
+        return poly
+
+    rotor_x0 = -P.ROTOR_LEN_X / 2.0
+    rotor = (
+        Location((rotor_x0, P.VALVE_Y, P.VALVE_Z))
+        * Rotation(0, 90, 0)
+        * Cylinder(radius=P.ROTOR_HUB_R, height=P.ROTOR_LEN_X, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    )
+    step = 2.0 * math.pi / P.ROTOR_VANES
+    for i in range(P.ROTOR_VANES):
+        poly_rel = _comb_vane_polygon_yz(i * step)
+        pts_3d = [(rotor_x0, P.VALVE_Y + y, P.VALVE_Z + z) for (y, z) in poly_rel]
+        rotor = rotor + extrude(make_face(Wire.make_polygon(pts_3d)), amount=P.ROTOR_LEN_X, dir=(1, 0, 0))
+
+    # Slice 4 axial comb slots outside R = ROTOR_ROOT_JOIN_R (13.5 mm)
+    finger_w = (P.ROTOR_LEN_X - (P.ROTOR_COMB_FINGERS - 1) * P.ROTOR_COMB_GAP_W) / P.ROTOR_COMB_FINGERS
+    for k in range(P.ROTOR_COMB_FINGERS - 1):
+        gx0 = rotor_x0 + (k + 1) * finger_w + k * P.ROTOR_COMB_GAP_W
+        outer_ring = (
+            Location((gx0, P.VALVE_Y, P.VALVE_Z))
+            * Rotation(0, 90, 0)
+            * Cylinder(radius=P.ROTOR_TIP_R + 3.0, height=P.ROTOR_COMB_GAP_W, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        )
+        inner_keep = (
+            Location((gx0 - 0.5, P.VALVE_Y, P.VALVE_Z))
+            * Rotation(0, 90, 0)
+            * Cylinder(radius=P.ROTOR_ROOT_JOIN_R, height=P.ROTOR_COMB_GAP_W + 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        )
+        rotor = rotor - (outer_ring - inner_keep)
 
     d_bore = (
         Location((0, P.VALVE_Y, P.VALVE_Z))
@@ -371,22 +436,29 @@ def build_body_and_valve():
     printable["05_TPU_Rotary_Star_Valve"] = tag_part(rotor, "05_TPU_Rotary_Star_Valve", COLORS["tpu_orange"])
 
     # -----------------------------------------------------------------------
-    # 4. TPU HINGED ANTI-PAW FLAP (tucked cleanly inside chute exit)
+    # 4. LIGHTWEIGHT RIGID PETG PIN-HINGE ANTI-PAW FLAP (0.9 mm blade + 1.75 mm filament pin)
     # -----------------------------------------------------------------------
     flap_w = P.CHUTE_INNER_W - 2.4  # 45.6 mm (1.2 mm side clearance)
-    flap_h = 17.5                   # Bottom at Z=81.5 mm -> 1.3 mm clear above sloped chute floor!
-    flap = Location((0, flap_pin_y, flap_pin_z - flap_h / 2.0 + 1.5)) * Box(
-        flap_w, 2.5, flap_h,
-        align=(Align.CENTER, Align.CENTER, Align.CENTER),
-    )
-    # Integral hinge pins extending into chute side walls
-    flap_pins = (
-        Location((0, flap_pin_y, flap_pin_z))
+    flap_barrel_r_out = 2.0         # OD 4.0 mm
+    flap_barrel_r_in = 1.1          # ID 2.2 mm slip fit for 1.75 mm filament pin
+    flap_total_h = 14.5             # Bottom at Z=85.0 mm -> 4.38 mm clear above sloped chute floor!
+    flap_z_bot = (flap_pin_z + flap_barrel_r_out) - flap_total_h
+    flap_barrel = (
+        Location((0.0, flap_pin_y, flap_pin_z))
         * Rotation(0, 90, 0)
-        * Cylinder(radius=1.5, height=P.CHUTE_INNER_W + 4.0)
+        * Cylinder(radius=flap_barrel_r_out, height=flap_w)
     )
-    flap = flap + flap_pins
-    printable["06_TPU_AntiPaw_Flap"] = tag_part(flap, "06_TPU_AntiPaw_Flap", COLORS["tpu_orange"])
+    flap_blade = Location((0.0, flap_pin_y, flap_z_bot)) * Box(
+        flap_w, 0.9, flap_pin_z - flap_z_bot,
+        align=(Align.CENTER, Align.CENTER, Align.MIN),
+    )
+    flap_bore = (
+        Location((0.0, flap_pin_y, flap_pin_z))
+        * Rotation(0, 90, 0)
+        * Cylinder(radius=flap_barrel_r_in, height=flap_w + 4.0)
+    )
+    flap = (flap_barrel + flap_blade) - flap_bore
+    printable["06_PETG_AntiPaw_Flap"] = tag_part(flap, "06_PETG_AntiPaw_Flap", COLORS["gear_teal"])
 
     # -----------------------------------------------------------------------
     # 5. REFERENCE HARDWARE: 8 mm D-SHAFT + 2x 608ZZ BALL BEARINGS
@@ -400,7 +472,7 @@ def build_body_and_valve():
     )
     reference["Ref_Shaft_8mm_D"] = tag_part(shaft, "Ref_Shaft_8mm_D", COLORS["steel"])
 
-    for label, bx in [("Ref_Bearing_608ZZ_Left", -44.8), ("Ref_Bearing_608ZZ_Right", P.HOUSING_W / 2.0 - P.BEARING_W + 0.2)]:
+    for label, bx in [("Ref_Bearing_608ZZ_Left", -37.5), ("Ref_Bearing_608ZZ_Right", P.HOUSING_W / 2.0 - P.BEARING_W + 0.2)]:
         outer = (
             Location((bx, P.VALVE_Y, P.VALVE_Z))
             * Rotation(0, 90, 0)

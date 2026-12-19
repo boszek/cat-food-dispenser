@@ -1,0 +1,415 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 760" width="1160" height="760" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 11px; fill: #475569; }
+      .box-sub { font-size: 10px; fill: #475569; }
+      .pin { font-size: 10.5px; font-family: 'JetBrains Mono', 'Fira Code', monospace; fill: #1e293b; font-weight: 600; }
+      .pin-sm { font-size: 9.2px; font-family: 'JetBrains Mono', 'Fira Code', monospace; fill: #334155; }
+      .wire-label { font-size: 9.8px; font-weight: 600; }
+      .note-title { font-size: 11px; font-weight: 700; fill: #9a3412; }
+      .note-text { font-size: 10px; fill: #7c2d12; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1160" height="760" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="24" y="32" class="title">Cat Food Dispenser v2 — Electronics Wiring Schematic (0.3 mA Deep Sleep)</text>
+  <text x="24" y="50" class="subtitle">2S 18650 · 2S BMS · 5V Buck · XIAO ESP32C3 · IRLU7843 N-MOSFET · D7 Q1/Q2 5V Hall Gate · A3144 · VBAT ADC · SW2</text>
+
+  <!-- Color Legend -->
+  <g transform="translate(686, 16)">
+    <rect x="0" y="0" width="450" height="36" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="12" y1="18" x2="34" y2="18" stroke="#dc2626" stroke-width="3"/>
+    <text x="40" y="22" class="pin-sm">2S VBAT (6–8.4V)</text>
+    <line x1="142" y1="18" x2="164" y2="18" stroke="#ea580c" stroke-width="2.5"/>
+    <text x="170" y="22" class="pin-sm">5V Rail</text>
+    <line x1="226" y1="18" x2="248" y2="18" stroke="#0891b2" stroke-width="2"/>
+    <text x="254" y="22" class="pin-sm">3.3V</text>
+    <line x1="292" y1="18" x2="314" y2="18" stroke="#1e293b" stroke-width="2.5"/>
+    <text x="320" y="22" class="pin-sm">GND</text>
+    <line x1="358" y1="18" x2="380" y2="18" stroke="#2563eb" stroke-width="2"/>
+    <text x="386" y="22" class="pin-sm">GPIO/Sig</text>
+  </g>
+
+  <!-- ==================== 1. 2S 18650 PACK ==================== -->
+  <g transform="translate(26, 86)">
+    <rect x="0" y="0" width="168" height="170" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+    <rect x="0" y="0" width="168" height="28" rx="8" fill="#1e293b"/>
+    <rect x="0" y="18" width="168" height="10" fill="#1e293b"/>
+    <text x="84" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2× 18650 Pack (2S)</text>
+
+    <!-- Cell 1 -->
+    <rect x="18" y="42" width="100" height="44" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <rect x="118" y="54" width="6" height="20" rx="2" fill="#2563eb"/>
+    <text x="68" y="61" text-anchor="middle" class="pin" fill="#1e40af">Cell 1 (3.7V)</text>
+    <text x="25" y="79" class="pin-sm">−</text>
+    <text x="104" y="79" class="pin-sm">+</text>
+
+    <!-- Cell 2 -->
+    <rect x="18" y="102" width="100" height="44" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <rect x="118" y="114" width="6" height="20" rx="2" fill="#2563eb"/>
+    <text x="68" y="121" text-anchor="middle" class="pin" fill="#1e40af">Cell 2 (3.7V)</text>
+    <text x="25" y="139" class="pin-sm">−</text>
+    <text x="104" y="139" class="pin-sm">+</text>
+
+    <!-- Series jumper Cell 1(-) to Cell 2(+) = BM -->
+    <path d="M 18 64 L 8 64 L 8 94 L 136 94 L 136 124 L 124 124" fill="none" stroke="#7c3aed" stroke-width="2"/>
+    <circle cx="136" cy="94" r="3.5" fill="#7c3aed"/>
+
+    <!-- Terminals on right edge -->
+    <circle cx="168" cy="54" r="4" fill="#dc2626"/>
+    <text x="160" y="58" text-anchor="end" class="pin" fill="#dc2626">B+</text>
+    <path d="M 124 64 L 144 64 L 144 54 L 164 54" fill="none" stroke="#dc2626" stroke-width="2"/>
+
+    <circle cx="168" cy="94" r="4" fill="#7c3aed"/>
+    <text x="160" y="88" text-anchor="end" class="pin" fill="#7c3aed">BM</text>
+    <line x1="136" y1="94" x2="164" y2="94" stroke="#7c3aed" stroke-width="2"/>
+
+    <circle cx="168" cy="146" r="4" fill="#1e293b"/>
+    <text x="160" y="150" text-anchor="end" class="pin">B−</text>
+    <path d="M 18 124 L 10 124 L 10 158 L 144 158 L 144 146 L 164 146" fill="none" stroke="#1e293b" stroke-width="2"/>
+  </g>
+
+  <!-- ==================== 2. 2S BMS BOARD ==================== -->
+  <g transform="translate(232, 96)">
+    <rect x="0" y="0" width="136" height="150" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+    <rect x="0" y="0" width="136" height="28" rx="8" fill="#15803d"/>
+    <rect x="0" y="18" width="136" height="10" fill="#15803d"/>
+    <text x="68" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2S Li-Ion BMS</text>
+
+    <circle cx="0" cy="44" r="4" fill="#dc2626"/>
+    <text x="9" y="48" class="pin" fill="#dc2626">B+</text>
+    <circle cx="0" cy="84" r="4" fill="#7c3aed"/>
+    <text x="9" y="88" class="pin" fill="#7c3aed">BM</text>
+    <circle cx="0" cy="136" r="4" fill="#1e293b"/>
+    <text x="9" y="140" class="pin">B−</text>
+
+    <text x="68" y="64" text-anchor="middle" class="box-sub">3A–10A Protection</text>
+    <text x="68" y="77" text-anchor="middle" class="box-sub">6.0–8.4V Output</text>
+    <text x="68" y="106" text-anchor="middle" class="pin-sm" fill="#166534">8.4V Charger</text>
+    <text x="68" y="118" text-anchor="middle" class="pin-sm" fill="#166534">to P+ / P−</text>
+
+    <circle cx="136" cy="44" r="4" fill="#dc2626"/>
+    <text x="127" y="48" text-anchor="end" class="pin" fill="#dc2626">P+</text>
+    <circle cx="136" cy="136" r="4" fill="#1e293b"/>
+    <text x="127" y="140" text-anchor="end" class="pin">P−</text>
+  </g>
+
+  <!-- Wires: Pack -> BMS -->
+  <line x1="194" y1="140" x2="232" y2="140" stroke="#dc2626" stroke-width="2.8"/>
+  <line x1="194" y1="180" x2="232" y2="180" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="194" y1="232" x2="232" y2="232" stroke="#1e293b" stroke-width="2.8"/>
+
+  <!-- Main Power Switch SW1 on P+ -->
+  <g transform="translate(394, 124)">
+    <rect x="0" y="0" width="66" height="32" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+    <circle cx="14" cy="16" r="3" fill="#dc2626"/>
+    <circle cx="52" cy="16" r="3" fill="#dc2626"/>
+    <line x1="14" y1="16" x2="48" y2="7" stroke="#dc2626" stroke-width="2.2"/>
+    <text x="33" y="29" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">SW1 PWR</text>
+  </g>
+  <line x1="368" y1="140" x2="394" y2="140" stroke="#dc2626" stroke-width="2.8"/>
+
+  <!-- VBAT Main Power Bus across top to Motor M+ and down to Buck IN+ -->
+  <path d="M 460 140 L 1054 140 L 1054 202" fill="none" stroke="#dc2626" stroke-width="3"/>
+  <text x="690" y="132" text-anchor="middle" class="wire-label" fill="#dc2626">2S VBAT Bus (6.0–8.4 V, 22 AWG) → Directly powers GM16-050 Motor (zero H-bridge drop!)</text>
+
+  <!-- Branch down from VBAT to 5V Buck IN+ -->
+  <circle cx="484" cy="140" r="4" fill="#dc2626"/>
+  <path d="M 484 140 L 484 268 L 210 268 L 210 362 L 232 362" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+
+  <!-- 100uF Bulk Cap on VBAT near Motor/MOSFET -->
+  <g transform="translate(804, 140)">
+    <circle cx="18" cy="0" r="4" fill="#dc2626"/>
+    <line x1="18" y1="0" x2="18" y2="30" stroke="#dc2626" stroke-width="2"/>
+    <line x1="8" y1="30" x2="28" y2="30" stroke="#334155" stroke-width="2.5"/>
+    <path d="M 8 40 Q 18 33 28 40" fill="none" stroke="#334155" stroke-width="2.5"/>
+    <line x1="18" y1="37" x2="18" y2="86" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="10" y1="86" x2="26" y2="86" stroke="#1e293b" stroke-width="2"/>
+    <line x1="13" y1="90" x2="23" y2="90" stroke="#1e293b" stroke-width="1.6"/>
+    <line x1="16" y1="94" x2="20" y2="94" stroke="#1e293b" stroke-width="1.4"/>
+    <text x="33" y="34" class="pin-sm">C1: 100µF 16V</text>
+    <text x="33" y="46" class="pin-sm">(+ to VBAT, − to GND)</text>
+  </g>
+
+  <!-- ==================== 3. 5V BUCK CONVERTER ==================== -->
+  <g transform="translate(232, 290)">
+    <rect x="0" y="0" width="160" height="106" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.8"/>
+    <rect x="0" y="0" width="160" height="26" rx="8" fill="#ea580c"/>
+    <rect x="0" y="16" width="160" height="10" fill="#ea580c"/>
+    <text x="80" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">5V DC-DC Buck</text>
+    <text x="80" y="42" text-anchor="middle" class="box-sub">Pololu D24V5F5 / Mini360</text>
+    <text x="80" y="55" text-anchor="middle" class="box-sub">Verify 5.00 V BEFORE XIAO!</text>
+
+    <circle cx="0" cy="72" r="4" fill="#dc2626"/>
+    <text x="8" y="76" class="pin" fill="#dc2626">IN+</text>
+    <circle cx="0" cy="92" r="4" fill="#1e293b"/>
+    <text x="8" y="96" class="pin">IN−</text>
+
+    <circle cx="160" cy="72" r="4" fill="#ea580c"/>
+    <text x="152" y="76" text-anchor="end" class="pin" fill="#ea580c">5V OUT</text>
+    <circle cx="160" cy="92" r="4" fill="#1e293b"/>
+    <text x="152" y="96" text-anchor="end" class="pin">GND</text>
+  </g>
+
+  <!-- Schottky Diode D1 (1N5819) between 5V Buck and XIAO 5V -->
+  <g transform="translate(422, 346)">
+    <rect x="0" y="0" width="78" height="32" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3"/>
+    <polygon points="18,8 34,16 18,24" fill="#ea580c"/>
+    <line x1="34" y1="8" x2="34" y2="24" stroke="#ea580c" stroke-width="2.5"/>
+    <text x="56" y="15" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9a3412">D1</text>
+    <text x="56" y="25" text-anchor="middle" font-size="8" fill="#9a3412">1N5819</text>
+  </g>
+  <line x1="392" y1="362" x2="422" y2="362" stroke="#ea580c" stroke-width="2.5"/>
+  <line x1="500" y1="362" x2="528" y2="362" stroke="#ea580c" stroke-width="2.5"/>
+
+  <!-- 5V branch down to High-Side Hall Power Gate (Q1 NPN + Q2 PNP) — BEFORE D1! -->
+  <circle cx="408" cy="362" r="3.8" fill="#ea580c"/>
+  <path d="M 408 362 L 408 424 L 382 424" fill="none" stroke="#ea580c" stroke-width="2.2"/>
+  <g transform="translate(278, 404)">
+    <rect x="0" y="0" width="104" height="58" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="52" y="14" text-anchor="middle" font-size="8.6" font-weight="700" fill="#9a3412">5V Hall Gate (Q1/Q2)</text>
+    <text x="52" y="26" text-anchor="middle" font-size="7.6" font-family="'JetBrains Mono', monospace" fill="#7c2d12">Q1:NPN · Q2:BC556/7/8</text>
+    <text x="52" y="38" text-anchor="middle" font-size="7.6" font-family="'JetBrains Mono', monospace" fill="#7c2d12">R6:10k R7:4.7k R8:10k</text>
+    <text x="52" y="50" text-anchor="middle" font-size="7.6" fill="#15803d">0 µA off · 5.0V awake</text>
+  </g>
+  <path d="M 278 434 L 270 434 L 270 478 L 258 478" fill="none" stroke="#ea580c" stroke-width="2.2"/>
+
+  <!-- ==================== 4. SEEED XIAO ESP32C3 ==================== -->
+  <g transform="translate(528, 224)">
+    <rect x="0" y="0" width="194" height="310" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <rect x="0" y="0" width="194" height="36" rx="10" fill="#0f172a"/>
+    <rect x="0" y="24" width="194" height="12" fill="#0f172a"/>
+    <text x="97" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Seeed XIAO ESP32C3</text>
+    <text x="97" y="30" text-anchor="middle" font-size="9.5" fill="#94a3b8">USB-C Programming + Wi-Fi/BLE</text>
+
+    <rect x="71" y="42" width="52" height="16" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+    <text x="97" y="53" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">USB-C</text>
+    <rect x="24" y="64" width="146" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+    <text x="97" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">U.FL Antenna REQUIRED!</text>
+
+    <!-- Left pins (Power & A3144) -->
+    <circle cx="0" cy="138" r="4" fill="#ea580c"/>
+    <text x="9" y="142" class="pin" fill="#ea580c">5V (VBUS)</text>
+
+    <circle cx="0" cy="172" r="4" fill="#1e293b"/>
+    <text x="9" y="176" class="pin">GND</text>
+
+    <circle cx="0" cy="206" r="4" fill="#0891b2"/>
+    <text x="9" y="210" class="pin" fill="#0891b2">D7 (GPIO20) HPWR</text>
+
+    <circle cx="0" cy="242" r="4" fill="#2563eb"/>
+    <text x="9" y="246" class="pin" fill="#2563eb">D4 (GPIO6) HALL</text>
+
+    <circle cx="0" cy="272" r="4" fill="#db2777"/>
+    <text x="9" y="276" class="pin" fill="#db2777">D2 (ADC) VBAT</text>
+
+    <!-- Right pins (Motor Gate & Microswitch) -->
+    <circle cx="194" cy="138" r="4" fill="#2563eb"/>
+    <text x="185" y="142" text-anchor="end" class="pin" fill="#2563eb">D3 (GPIO5) PWM</text>
+
+    <circle cx="194" cy="186" r="4" fill="#7c3aed"/>
+    <text x="185" y="190" text-anchor="end" class="pin" fill="#7c3aed">D1 (GPIO3) BTN</text>
+
+    <circle cx="194" cy="234" r="4" fill="#64748b"/>
+    <text x="185" y="238" text-anchor="end" class="pin-sm">D5 / D10 Spare</text>
+
+    <text x="97" y="298" text-anchor="middle" font-size="9" fill="#64748b">Leave D0, D6, D8, D9 unconnected</text>
+  </g>
+
+  <!-- ==================== 5. IRLU7843 LOW-SIDE N-MOSFET STAGE ==================== -->
+  <!-- Gate Pull-down R2 (10k) on XIAO D3 side + Series Resistor R1 (220 Ohm) -->
+  <line x1="722" y1="362" x2="782" y2="362" stroke="#2563eb" stroke-width="2.2"/>
+  <circle cx="748" cy="362" r="3.5" fill="#2563eb"/>
+
+  <!-- R2: 10k pull-down from D3 to GND -->
+  <line x1="748" y1="362" x2="748" y2="424" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="743" y="424" width="10" height="26" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+  <text x="758" y="435" text-anchor="start" font-size="8.5" font-weight="700" fill="#92400e">R2</text>
+  <text x="758" y="446" text-anchor="start" font-size="8.5" fill="#92400e">10kΩ</text>
+  <line x1="748" y1="450" x2="748" y2="594" stroke="#1e293b" stroke-width="1.8"/>
+  <circle cx="748" cy="594" r="3.5" fill="#1e293b"/>
+
+  <!-- R1: 220 Ohm series gate resistor -->
+  <rect x="782" y="356" width="38" height="12" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+  <text x="801" y="349" text-anchor="middle" font-size="8.8" font-weight="700" fill="#92400e">R1: 220Ω</text>
+  <line x1="820" y1="362" x2="848" y2="362" stroke="#2563eb" stroke-width="2.2"/>
+
+  <!-- IRLU7843 MOSFET Block -->
+  <g transform="translate(848, 286)">
+    <rect x="0" y="0" width="144" height="172" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <rect x="0" y="0" width="144" height="28" rx="8" fill="#1e293b"/>
+    <rect x="0" y="18" width="144" height="10" fill="#1e293b"/>
+    <text x="72" y="19" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">IRLU7843 (N-CH)</text>
+
+    <text x="72" y="42" text-anchor="middle" class="box-sub">Logic-Level TO-251</text>
+    <text x="72" y="54" text-anchor="middle" class="pin-sm" fill="#15803d">&lt;1 µA Idle · 30V</text>
+
+    <!-- Gate Pin 1 (left, y=76 => absolute 362) -->
+    <circle cx="0" cy="76" r="4" fill="#2563eb"/>
+    <text x="9" y="80" class="pin" fill="#2563eb">1: Gate (G)</text>
+
+    <!-- Drain Pin 2 (right, y=98 => absolute 384) -->
+    <circle cx="144" cy="96" r="4" fill="#0d9488"/>
+    <text x="135" y="100" text-anchor="end" class="pin" fill="#0f766e">2: Drain (D)</text>
+
+    <!-- Source Pin 3 (bottom) -->
+    <circle cx="72" cy="172" r="4" fill="#1e293b"/>
+    <text x="72" y="163" text-anchor="middle" class="pin">3: Source (S) → GND</text>
+
+    <!-- Package Front Pinout Legend -->
+    <rect x="8" y="108" width="128" height="42" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="72" y="121" text-anchor="middle" font-size="8.4" font-weight="700" fill="#334155">Facing printed front:</text>
+    <text x="72" y="134" text-anchor="middle" font-size="8.4" font-family="'JetBrains Mono', monospace" fill="#0f172a">Left=G · Mid=D · Right=S</text>
+    <text x="72" y="145" text-anchor="middle" font-size="8" fill="#475569">(Metal tab = Drain)</text>
+  </g>
+
+  <!-- Source -> GND Bus -->
+  <line x1="920" y1="458" x2="920" y2="594" stroke="#1e293b" stroke-width="2.8"/>
+  <circle cx="920" cy="594" r="4" fill="#1e293b"/>
+
+  <!-- ==================== 6. GM16-050 MOTOR + FLYBACK DIODE D2 ==================== -->
+  <g transform="translate(1002, 202)">
+    <rect x="0" y="0" width="136" height="146" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <rect x="0" y="0" width="136" height="28" rx="8" fill="#0f766e"/>
+    <rect x="0" y="18" width="136" height="10" fill="#0f766e"/>
+    <text x="68" y="19" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">GM16-050 Motor</text>
+
+    <circle cx="52" cy="0" r="4" fill="#dc2626"/>
+    <text x="60" y="42" class="pin-sm" fill="#dc2626">M+ (VBAT)</text>
+
+    <circle cx="68" cy="76" r="24" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+    <text x="68" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">M</text>
+
+    <text x="68" y="114" text-anchor="middle" class="box-sub">High-Torque Gearmotor</text>
+    <text x="68" y="128" text-anchor="middle" font-size="8.4" font-family="'JetBrains Mono', monospace" fill="#334155">0.1µF cap across M+/M−</text>
+
+    <circle cx="52" cy="146" r="4" fill="#0d9488"/>
+    <text x="60" y="141" class="pin-sm" fill="#0f766e">M− (Drain)</text>
+  </g>
+
+  <!-- Wire: Motor M- -> IRLU7843 Drain (Pin 2 at y=382) -->
+  <path d="M 1054 348 L 1054 382 L 992 382" fill="none" stroke="#0d9488" stroke-width="2.8"/>
+
+  <!-- Flyback Diode D2 across Motor M+ (VBAT) and M- (Drain) -->
+  <g transform="translate(950, 204)">
+    <!-- Top connection to VBAT at Y=140 -->
+    <line x1="20" y1="-64" x2="20" y2="10" stroke="#dc2626" stroke-width="2"/>
+    <circle cx="20" cy="-64" r="3.5" fill="#dc2626"/>
+    <!-- Diode symbol pointing UP (Cathode stripe at TOP toward VBAT!) -->
+    <rect x="-4" y="10" width="48" height="62" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+    <line x1="10" y1="22" x2="30" y2="22" stroke="#dc2626" stroke-width="2.8"/>
+    <polygon points="10,42 30,42 20,22" fill="#dc2626"/>
+    <text x="20" y="55" text-anchor="middle" font-size="8.2" font-weight="700" fill="#991b1b">D2: 1N5819</text>
+    <text x="20" y="66" text-anchor="middle" font-size="7.8" fill="#991b1b">or 1N4007</text>
+    <!-- Bottom connection to Drain line at Y=382 -->
+    <path d="M 20 72 L 20 82 L 58 82 L 58 178" fill="none" stroke="#0d9488" stroke-width="2"/>
+    <circle cx="58" cy="178" r="3.5" fill="#0d9488"/>
+  </g>
+  <text x="1070" y="188" text-anchor="middle" class="wire-label" fill="#0f766e">Via Conduit (J2)</text>
+
+  <!-- ==================== 7. MICROSWITCH FEED TRIGGER (SW2) ==================== -->
+  <g transform="translate(972, 480)">
+    <rect x="0" y="0" width="166" height="90" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <rect x="0" y="0" width="166" height="26" rx="8" fill="#7c3aed"/>
+    <rect x="0" y="16" width="166" height="10" fill="#7c3aed"/>
+    <text x="83" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">SW2: Feed Microswitch</text>
+
+    <!-- Switch graphic -->
+    <circle cx="38" cy="50" r="3.5" fill="#7c3aed"/>
+    <circle cx="78" cy="50" r="3.5" fill="#1e293b"/>
+    <line x1="38" y1="50" x2="74" y2="39" stroke="#7c3aed" stroke-width="2.2"/>
+    <text x="122" y="47" text-anchor="middle" class="pin-sm" fill="#5b21b6">1 Press =</text>
+    <text x="122" y="59" text-anchor="middle" class="pin-sm" fill="#5b21b6">1 Full Round</text>
+    <text x="83" y="79" text-anchor="middle" class="box-sub">NO → D1 · COM → GND (J4)</text>
+
+    <circle cx="0" cy="50" r="4" fill="#7c3aed"/>
+    <circle cx="83" cy="90" r="4" fill="#1e293b"/>
+  </g>
+
+  <!-- Wire: XIAO D1 -> SW2 NO -->
+  <path d="M 722 410 L 732 410 L 732 530 L 972 530" fill="none" stroke="#7c3aed" stroke-width="2.2"/>
+  <text x="854" y="522" text-anchor="middle" class="wire-label" fill="#7c3aed">D1 (INPUT_PULLUP, Active-LOW)</text>
+  <!-- SW2 COM -> GND Bus -->
+  <line x1="1055" y1="570" x2="1055" y2="594" stroke="#1e293b" stroke-width="2.2"/>
+  <circle cx="1055" cy="594" r="3.5" fill="#1e293b"/>
+
+  <!-- ==================== 8. A3144 HALL EFFECT SENSOR (BARE TO-92) ==================== -->
+  <g transform="translate(26, 444)">
+    <rect x="0" y="0" width="232" height="134" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.8"/>
+    <rect x="0" y="0" width="232" height="28" rx="8" fill="#0891b2"/>
+    <rect x="0" y="18" width="232" height="10" fill="#0891b2"/>
+    <text x="116" y="19" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">A3144 Hall Sensor (TO-92)</text>
+
+    <text x="12" y="48" class="box-sub">Facing flat/beveled side:</text>
+    <text x="12" y="62" class="pin-sm" fill="#0f172a">1:VCC  2:GND  3:OUT</text>
+    <text x="12" y="82" class="box-sub">6 magnets = 6 pulses/rev</text>
+    <text x="12" y="97" class="pin-sm" fill="#0e7490">Open-collector:</text>
+    <text x="12" y="110" class="pin-sm" fill="#0e7490">Switched 5V + D7 Pull-up</text>
+    <text x="12" y="124" class="box-sub">(Active-LOW on South pole)</text>
+
+    <circle cx="232" cy="34" r="4" fill="#ea580c"/>
+    <text x="224" y="38" text-anchor="end" class="pin" fill="#ea580c">1: VCC (SW 5V)</text>
+
+    <circle cx="232" cy="76" r="4" fill="#2563eb"/>
+    <text x="224" y="80" text-anchor="end" class="pin" fill="#2563eb">3: OUT (SIG)</text>
+
+    <circle cx="232" cy="116" r="4" fill="#1e293b"/>
+    <text x="224" y="120" text-anchor="end" class="pin">2: GND</text>
+  </g>
+
+  <!-- Wires: A3144 OUT -> XIAO D4, plus 10k pull-up R3 to XIAO D7 & D7 -> Q1/Q2 5V Gate -->
+  <path d="M 258 520 L 478 520 L 478 466 L 528 466" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <path d="M 528 430 L 382 430" fill="none" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="456" cy="430" r="3.5" fill="#0891b2"/>
+  <line x1="456" y1="430" x2="456" y2="472" stroke="#0891b2" stroke-width="2"/>
+  <rect x="451" y="472" width="10" height="24" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+  <line x1="456" y1="496" x2="456" y2="520" stroke="#2563eb" stroke-width="1.6"/>
+  <circle cx="456" cy="520" r="3.5" fill="#2563eb"/>
+  <text x="447" y="483" text-anchor="end" font-size="8.4" font-weight="700" fill="#92400e">R3: 10kΩ</text>
+  <text x="447" y="494" text-anchor="end" font-size="8.2" fill="#0e7490">to D7</text>
+  <text x="344" y="536" text-anchor="middle" class="wire-label" fill="#0891b2">Via Conduit (J3: SW 5V / OUT / GND)</text>
+
+  <!-- ==================== BATTERY VOLTAGE DIVIDER (300k / 100k + 0.1uF -> D2) ==================== -->
+  <g transform="translate(528, 542)">
+    <rect x="0" y="0" width="194" height="44" rx="6" fill="#fdf2f8" stroke="#db2777" stroke-width="1.3"/>
+    <text x="97" y="15" text-anchor="middle" font-size="9.2" font-weight="700" fill="#9d174d">2S VBAT ADC Divider → D2 (GPIO4)</text>
+    <text x="97" y="28" text-anchor="middle" font-size="7.6" font-family="'JetBrains Mono', monospace" fill="#831843">R4:300k(VBAT→D2) · R5:100k+C2:0.1µF(GND)</text>
+    <text x="97" y="39" text-anchor="middle" font-size="7.8" fill="#9d174d">4.000:1 nominal (8.4V → 2.10V) · 21 µA drain</text>
+  </g>
+  <path d="M 528 496 L 516 496 L 516 564 L 528 564" fill="none" stroke="#db2777" stroke-width="2"/>
+
+  <!-- ==================== COMMON GND BUS ==================== -->
+  <line x1="274" y1="594" x2="1064" y2="594" stroke="#1e293b" stroke-width="3.2"/>
+  <text x="665" y="612" text-anchor="middle" class="pin">COMMON GROUND (GND) BUS — Star Ground on Perfboard (22 AWG)</text>
+
+  <!-- Connections to GND bus (zero crossing through A3144!) -->
+  <!-- BMS P- -> Buck IN- -> across under Buck -> Star GND bus -->
+  <path d="M 368 232 L 380 232 L 380 280 L 214 280 L 214 408 L 396 408 L 396 594" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <line x1="214" y1="382" x2="232" y2="382" stroke="#1e293b" stroke-width="2.2"/>
+  <circle cx="214" cy="382" r="3.5" fill="#1e293b"/>
+  <!-- Buck GND -> GND bus -->
+  <path d="M 392 382 L 396 382 L 396 408" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <circle cx="396" cy="408" r="3.5" fill="#1e293b"/>
+  <circle cx="396" cy="594" r="3.5" fill="#1e293b"/>
+  <!-- Hall GND -> GND bus -->
+  <path d="M 258 560 L 284 560 L 284 594" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <circle cx="284" cy="594" r="3.5" fill="#1e293b"/>
+  <!-- XIAO GND -> GND bus -->
+  <path d="M 528 396 L 504 396 L 504 594" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <circle cx="504" cy="594" r="3.5" fill="#1e293b"/>
+
+  <!-- ==================== SAFETY CALLOUT FOOTER ==================== -->
+  <g transform="translate(26, 630)">
+    <rect x="0" y="0" width="1108" height="112" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="16" y="21" class="note-title">CRITICAL ELECTRICAL SAFETY &amp; BRING-UP NOTES</text>
+    <text x="16" y="40" class="note-text">1. NEVER connect 2S VBAT (6.0–8.4 V) to XIAO 5V or BAT+ — XIAO BAT+ is strictly 1S (4.2 V max). Always tune 5V Buck to 5.00 V BEFORE inserting the XIAO!</text>
+    <text x="16" y="57" class="note-text">2. FLYBACK DIODE D2 IS MANDATORY: Install 1N5819 or 1N4007 across GM16-050 M+/M− with the CATHODE STRIPE toward VBAT (+). Never run the motor without D2!</text>
+    <text x="16" y="74" class="note-text">3. SWITCHED 5V A3144 GATE (0.3 mA SLEEP): D7 drives Q1 (NPN) + Q2 (BC556/557/558 PNP) to switch 5.0 V to A3144 VCC; pull OUT up to D7 via R3 (10 kΩ) → D4.</text>
+    <text x="16" y="91" class="note-text">4. BATTERY ADC DIVIDER: R4=300 kΩ (VBAT→D2), R5=100 kΩ &amp; C2=0.1 µF (D2→GND) gives 2.10 V max at 8.4 V (100% safe on non-strapping ADC1 pin D2/GPIO4).</text>
+    <text x="16" y="105" class="note-text">5. Snap U.FL antenna onto XIAO before powering on. Flip SW1 OFF when flashing over USB-C; D1 (1N5819) blocks USB back-feed into the 5V Buck.</text>
+  </g>
+</svg>

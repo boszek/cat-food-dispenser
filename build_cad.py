@@ -310,11 +310,15 @@ def export_all(printable: dict, reference: dict, part_info: dict[str, dict]):
     PARTS_DIR.mkdir(parents=True, exist_ok=True)
     MESHES_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Remove stale files from previous runs if any
-    for d in (PARTS_DIR, MESHES_DIR):
-        for f in d.iterdir():
-            if f.is_file():
-                f.unlink()
+    # Remove stale generated CAD files from previous runs if any
+    # (preserve standalone optional parts such as 22_Printed_D_Shaft_8mm_3mmCore.stl)
+    preserved_prefixes = ("22_Printed_D_Shaft",)
+    for f in PARTS_DIR.iterdir():
+        if f.is_file() and not f.stem.startswith(preserved_prefixes):
+            f.unlink()
+    for f in MESHES_DIR.iterdir():
+        if f.is_file():
+            f.unlink()
 
     print("\n=== Exporting STEP, 3MF, STL & manifest.json ===")
     t0 = time.perf_counter()

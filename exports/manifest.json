@@ -104,7 +104,7 @@
       "category": "printable",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 85291.288,
+      "volume_mm3": 85372.959,
       "bbox": {
         "min": [
           -50.0,
@@ -136,22 +136,22 @@
       "category": "printable",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 41419.889,
+      "volume_mm3": 26536.33,
       "bbox": {
         "min": [
-          -29.3,
-          -73.156,
-          118.416
+          -29.2,
+          -74.718,
+          122.13
         ],
         "max": [
-          29.3,
-          -10.844,
-          185.584
+          29.2,
+          -12.957,
+          184.445
         ],
         "size": [
-          58.6,
-          62.311,
-          67.167
+          58.4,
+          61.761,
+          62.315
         ]
       },
       "color": [
@@ -164,36 +164,36 @@
       "stl": "exports/meshes/05_TPU_Rotary_Star_Valve.stl"
     },
     {
-      "name": "06_TPU_AntiPaw_Flap",
+      "name": "06_PETG_AntiPaw_Flap",
       "category": "printable",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 2065.898,
+      "volume_mm3": 831.304,
       "bbox": {
         "min": [
-          -26.0,
-          13.5,
-          81.5
+          -22.8,
+          13.0,
+          85.0
         ],
         "max": [
-          26.0,
-          16.5,
-          99.0
+          22.8,
+          17.0,
+          99.5
         ],
         "size": [
-          52.0,
-          3.0,
-          17.5
+          45.6,
+          4.0,
+          14.5
         ]
       },
       "color": [
-        0.95,
-        0.34,
-        0.05,
+        0.06,
+        0.52,
+        0.6,
         1.0
       ],
       "fits_p1s": true,
-      "stl": "exports/meshes/06_TPU_AntiPaw_Flap.stl"
+      "stl": "exports/meshes/06_PETG_AntiPaw_Flap.stl"
     },
     {
       "name": "07_Gear_Driven_48T",
@@ -260,26 +260,26 @@
       "stl": "exports/meshes/08_Gear_Pinion_12T.stl"
     },
     {
-      "name": "09_N20_Motor_Mount_Bracket",
+      "name": "09b_GM16_050_Motor_Mount",
       "category": "printable",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 5528.026,
+      "volume_mm3": 13077.525,
       "bbox": {
         "min": [
           40.2,
-          -76.693,
-          100.5
+          -78.493,
+          98.5
         ],
         "max": [
-          69.5,
-          -46.5,
-          133.307
+          88.4,
+          -45.5,
+          135.107
         ],
         "size": [
-          29.3,
-          30.193,
-          32.807
+          48.2,
+          32.993,
+          36.607
         ]
       },
       "color": [
@@ -289,14 +289,14 @@
         1.0
       ],
       "fits_p1s": true,
-      "stl": "exports/meshes/09_N20_Motor_Mount_Bracket.stl"
+      "stl": "exports/meshes/09b_GM16_050_Motor_Mount.stl"
     },
     {
       "name": "10_Motor_Pod_Cover",
       "category": "printable",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 92921.396,
+      "volume_mm3": 116666.551,
       "bbox": {
         "min": [
           42.0,
@@ -304,12 +304,12 @@
           88.0
         ],
         "max": [
-          92.0,
+          112.0,
           -2.0,
           190.0
         ],
         "size": [
-          50.0,
+          70.0,
           79.5,
           102.0
         ]
@@ -616,7 +616,7 @@
       "category": "printable",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 267761.557,
+      "volume_mm3": 168999.984,
       "bbox": {
         "min": [
           -78.0,
@@ -626,12 +626,12 @@
         "max": [
           78.0,
           36.0,
-          423.5
+          407.4
         ],
         "size": [
           156.0,
           156.0,
-          37.5
+          21.4
         ]
       },
       "color": [
@@ -642,6 +642,38 @@
       ],
       "fits_p1s": true,
       "stl": "exports/meshes/20_Hopper_Weatherproof_Lid.stl"
+    },
+    {
+      "name": "20b_Hopper_Lid_Handle",
+      "category": "printable",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 15086.4,
+      "bbox": {
+        "min": [
+          -37.0,
+          -50.0,
+          405.8
+        ],
+        "max": [
+          37.0,
+          -34.0,
+          420.5
+        ],
+        "size": [
+          74.0,
+          16.0,
+          14.7
+        ]
+      },
+      "color": [
+        0.26,
+        0.3,
+        0.35,
+        1.0
+      ],
+      "fits_p1s": true,
+      "stl": "exports/meshes/20b_Hopper_Lid_Handle.stl"
     },
     {
       "name": "21_Desiccant_Basket",
@@ -779,12 +811,12 @@
       "volume_mm3": 2291.258,
       "bbox": {
         "min": [
-          -44.8,
+          -37.5,
           -53.0,
           141.0
         ],
         "max": [
-          -37.8,
+          -30.5,
           -31.0,
           163.0
         ],
@@ -836,26 +868,26 @@
       "stl": "exports/meshes/Ref_Bearing_608ZZ_Right.stl"
     },
     {
-      "name": "Ref_N20_Shaft",
+      "name": "Ref_GM16_Shaft",
       "category": "reference",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 81.593,
+      "volume_mm3": 72.199,
       "bbox": {
         "min": [
-          44.5,
-          -70.193,
-          123.807
+          47.4,
+          -70.693,
+          123.307
         ],
         "max": [
-          57.5,
-          -67.693,
-          126.807
+          57.4,
+          -66.693,
+          127.307
         ],
         "size": [
-          13.0,
-          2.5,
-          3.0
+          10.0,
+          4.0,
+          4.0
         ]
       },
       "color": [
@@ -865,29 +897,29 @@
         1.0
       ],
       "fits_p1s": true,
-      "stl": "exports/meshes/Ref_N20_Shaft.stl"
+      "stl": "exports/meshes/Ref_GM16_Shaft.stl"
     },
     {
-      "name": "Ref_N20_Gearbox",
+      "name": "Ref_GM16_Gearbox",
       "category": "reference",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 1200.0,
+      "volume_mm3": 2075.611,
       "bbox": {
         "min": [
-          57.5,
-          -74.693,
-          120.307
+          57.4,
+          -76.443,
+          117.557
         ],
         "max": [
-          67.5,
-          -62.693,
-          130.307
+          68.4,
+          -60.943,
+          133.057
         ],
         "size": [
-          10.0,
-          12.0,
-          10.0
+          11.0,
+          15.5,
+          15.5
         ]
       },
       "color": [
@@ -897,29 +929,29 @@
         1.0
       ],
       "fits_p1s": true,
-      "stl": "exports/meshes/Ref_N20_Gearbox.stl"
+      "stl": "exports/meshes/Ref_GM16_Gearbox.stl"
     },
     {
-      "name": "Ref_N20_MotorCan",
+      "name": "Ref_GM16_Can",
       "category": "reference",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 1920.0,
+      "volume_mm3": 4512.827,
       "bbox": {
         "min": [
-          67.5,
-          -74.693,
-          120.307
+          68.4,
+          -74.743,
+          117.557
         ],
         "max": [
-          83.5,
-          -62.693,
-          130.307
+          102.3,
+          -62.643,
+          133.057
         ],
         "size": [
-          16.0,
-          12.0,
-          10.0
+          33.9,
+          12.1,
+          15.5
         ]
       },
       "color": [
@@ -929,39 +961,7 @@
         1.0
       ],
       "fits_p1s": true,
-      "stl": "exports/meshes/Ref_N20_MotorCan.stl"
-    },
-    {
-      "name": "Ref_N20_Endcap",
-      "category": "reference",
-      "valid": true,
-      "solids": 1,
-      "volume_mm3": 247.5,
-      "bbox": {
-        "min": [
-          83.5,
-          -74.193,
-          120.807
-        ],
-        "max": [
-          86.0,
-          -63.193,
-          129.807
-        ],
-        "size": [
-          2.5,
-          11.0,
-          9.0
-        ]
-      },
-      "color": [
-        0.1,
-        0.1,
-        0.12,
-        1.0
-      ],
-      "fits_p1s": true,
-      "stl": "exports/meshes/Ref_N20_Endcap.stl"
+      "stl": "exports/meshes/Ref_GM16_Can.stl"
     },
     {
       "name": "Ref_Index_Magnet_1",

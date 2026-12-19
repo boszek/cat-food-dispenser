@@ -38,12 +38,20 @@ VIDEO_PATH = os.path.join(RENDER_DIR, "cat_feeder_physics.mp4")
 SCALE = 0.01  # 10x real scale so 8 mm kibble = 0.08 m in Bullet Physics
 GRAVITY_Z = -98.1  # 10x gravity preserves real-world fall timing at 10x scale
 
-FPS = 24
+FPS = 60
+SUBSTEPS_PER_FRAME = 10  # 60 * 10 = 600 Hz physics step rate (matches 24 fps * 24 = 576 Hz)
 FRAME_START = 1
-FRAME_SETTLE_END = 28
-FRAME_ROTATE_START = 29
-FRAME_ROTATE_END = 192
-FRAME_END = 216
+FRAME_SETTLE_END = 70      # 1.17 s settle (was frame 28 @ 24 fps)
+FRAME_ROTATE_START = 71    # was frame 29 @ 24 fps
+FRAME_ROTATE_END = 480     # 8.00 s end of dispense (was frame 192 @ 24 fps)
+FRAME_END = 540            # 9.00 s total duration (was frame 216 @ 24 fps)
+
+# Diagnostic keyframe & telemetry checkpoints (scaled from 24 fps to 60 fps)
+FRAME_VALVE_LOADING = 165      # 2.75 s (was frame 66 @ 24 fps)
+FRAME_BOWL_FILLING = 400       # 6.67 s (was frame 160 @ 24 fps)
+FLAP_SEARCH_START = 212        # 3.53 s (was frame 85 @ 24 fps)
+FLAP_SEARCH_END = 363          # 6.05 s (was frame 145 @ 24 fps)
+FLAP_SHOWCASE_DEFAULT = 240    # 4.00 s (was frame 96 @ 24 fps)
 
 # Exact CAD centers in mm (from cad/params.py & cad/body_and_valve.py)
 VALVE_Y_MM = -42.0
@@ -66,8 +74,8 @@ def parse_cli_args():
     argv = sys.argv
     extra = argv[argv.index("--") + 1 :] if "--" in argv else []
     mode = "all"
-    samples = 18
-    res_x, res_y = 960, 720
+    samples = 64
+    res_x, res_y = 1920, 1080
 
     i = 0
     while i < len(extra):
@@ -532,11 +540,12 @@ def setup_cutaway_and_physics(parts):
     scene.frame_start = FRAME_START
     scene.frame_end = FRAME_END
     scene.render.fps = FPS
+    scene.render.fps_base = 1.0
     scene.gravity = Vector((0.0, 0.0, GRAVITY_Z))
 
     bpy.ops.rigidbody.world_add()
     rbw = scene.rigidbody_world
-    rbw.substeps_per_frame = 24
+    rbw.substeps_per_frame = SUBSTEPS_PER_FRAME
     rbw.solver_iterations = 24
     rbw.time_scale = 1.0
     rbw.point_cache.frame_start = FRAME_START
@@ -623,7 +632,7 @@ def setup_cutaway_and_physics(parts):
     ]
     pinion_group_names = [
         "08_Gear_Pinion_12T",
-        "Ref_N20_Shaft",
+        "Ref_GM16_Shaft",
     ]
 
     for name in valve_group_names:
@@ -650,16 +659,17 @@ def setup_cutaway_and_physics(parts):
         layers=(0,),
     )
 
-    # Smooth rotation curve: stationary 1..30, smooth dispense 31..210, stationary 211..240
+    # Smooth rotation curve: stationary 1..FRAME_SETTLE_END, smooth dispense, stationary through FRAME_END
     total_rad = -ROTOR_REVOLUTIONS * 2.0 * math.pi  # Negative X rotates top -> front (+Y) -> chute!
+    ease_frames = round(0.75 * FPS)  # 0.75 s ease-in / ease-out (45 frames @ 60 fps)
 
     def keyframe_rotation(obj, angle_rad):
         obj.rotation_euler = (0.0, 0.0, 0.0)
         obj.keyframe_insert("rotation_euler", index=0, frame=FRAME_START)
         obj.keyframe_insert("rotation_euler", index=0, frame=FRAME_SETTLE_END)
-        # Gentle ease-in over first 18 frames, steady rotation, gentle ease-out over last 18 frames
-        t_in = FRAME_ROTATE_START + 18
-        t_out = FRAME_ROTATE_END - 18
+        # Gentle ease-in over first 0.75 s, steady rotation, gentle ease-out over last 0.75 s
+        t_in = FRAME_ROTATE_START + ease_frames
+        t_out = FRAME_ROTATE_END - ease_frames
         obj.rotation_euler.x = angle_rad * 0.06
         obj.keyframe_insert("rotation_euler", index=0, frame=t_in)
         obj.rotation_euler.x = angle_rad * 0.94
@@ -688,17 +698,17 @@ def setup_cutaway_and_physics(parts):
         if name in parts:
             keyframe_rotation(parts[name]["obj"], -GEAR_RATIO * total_rad)
 
-    # 3. Hinged Active Rigid Body for 06_TPU_AntiPaw_Flap
-    # Use a clean convex-hull collider centered on the blade (no hinge pin collision bind!)
+    # 3. Hinged Active Rigid Body for 06_PETG_AntiPaw_Flap (lightweight pin-hinge PETG blade)
+    # Use a clean box collider centered on the blade (no hinge pin collision bind!)
     # and parent the visual flap (with X<0 cutaway) directly to it.
-    flap_vis = parts["06_TPU_AntiPaw_Flap"]["obj"]
+    flap_vis = parts["06_PETG_AntiPaw_Flap"]["obj"]
     recenter_origin_to(flap_vis, flap_pivot)
 
-    # Build clean physics blade collider for flap (X: -0.22..+0.22, Y: -0.012..+0.012, Z: -0.155..-0.005 rel to pin)
+    # Build clean physics blade collider for lightweight 0.9 mm PETG flap
     col_flap = make_box(
-        "Col_06_TPU_Flap",
-        size_xyz=(0.44, 0.024, 0.150),
-        center_xyz=(0.0, FLAP_PIN_Y_MM * SCALE, (FLAP_PIN_Z_MM - 8.5) * SCALE),
+        "Col_06_PETG_Flap",
+        size_xyz=(0.44, 0.014, 0.125),
+        center_xyz=(0.0, FLAP_PIN_Y_MM * SCALE, (FLAP_PIN_Z_MM - 6.5) * SCALE),
         col=col_col,
         hide=True,
     )
@@ -706,12 +716,12 @@ def setup_cutaway_and_physics(parts):
         col_flap,
         rb_type="ACTIVE",
         shape="BOX",
-        mass=0.12,
-        friction=0.16,
+        mass=0.04,
+        friction=0.06,
         restitution=0.05,
         margin=0.001,
-        lin_damp=0.05,
-        ang_damp=0.22,
+        lin_damp=0.03,
+        ang_damp=0.06,
         layers=(0,),  # Layer 0 ONLY -> collides with kibble, ignores Layer-1 cutaway retainer wall!
     )
 
@@ -771,7 +781,7 @@ def setup_cutaway_and_physics(parts):
         "02_Base_Ballast_Plug",
         "Ref_AntMoat_Water",
         "03_Main_Pedestal_Valve_Body",
-        "06_TPU_AntiPaw_Flap",
+        "06_PETG_AntiPaw_Flap",
         "12_Electronics_Bay_Housing",
         "13_TPU_Electronics_Gasket",
         "14_Electronics_Bay_Lid",
@@ -781,6 +791,7 @@ def setup_cutaway_and_physics(parts):
         "18_Hopper_2L_Clear",
         "19_TPU_Lid_Gasket",
         "20_Hopper_Weatherproof_Lid",
+        "20b_Hopper_Lid_Handle",
         "21_Desiccant_Basket",
     ]
     cut_rotor_targets = [
@@ -902,10 +913,37 @@ def spawn_kibble_pellets(col_kib):
 # Studio Lighting, Floor & Camera (Scaled 10x to match Physics Scene)
 # ---------------------------------------------------------------------------
 
-def configure_cycles(samples=18, res_x=960, res_y=720):
+def enable_best_cycles_device(scene):
+    """Enable GPU rendering (OptiX -> CUDA -> HIP -> Metal) if available, otherwise fall back to CPU."""
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        for dev_type in ("OPTIX", "CUDA", "HIP", "METAL"):
+            try:
+                prefs.compute_device_type = dev_type
+                prefs.get_devices()
+            except Exception:
+                continue
+            gpu_devs = [d for d in prefs.devices if d.type == dev_type]
+            if gpu_devs:
+                for d in prefs.devices:
+                    d.use = d.type == dev_type
+                scene.cycles.device = "GPU"
+                if hasattr(scene.cycles, "denoising_use_gpu"):
+                    scene.cycles.denoising_use_gpu = True
+                print(f"Cycles render device: GPU ({dev_type}: {', '.join(d.name for d in gpu_devs)})")
+                return
+    except Exception:
+        pass
+    scene.cycles.device = "CPU"
+    if hasattr(scene.cycles, "denoising_use_gpu"):
+        scene.cycles.denoising_use_gpu = False
+    print("Cycles render device: CPU")
+
+
+def configure_cycles(samples=18, res_x=1920, res_y=1080):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
-    scene.cycles.device = "CPU"
+    enable_best_cycles_device(scene)
     scene.cycles.samples = samples
     scene.cycles.use_adaptive_sampling = True
     scene.cycles.adaptive_threshold = 0.025
@@ -944,7 +982,7 @@ def add_area_light(name, loc, target, energy, size_x, size_y, color, col):
     return lobj
 
 
-def setup_studio(samples=18, res_x=960, res_y=720):
+def setup_studio(samples=18, res_x=1920, res_y=1080):
     configure_cycles(samples=samples, res_x=res_x, res_y=res_y)
     scene = bpy.context.scene
     col_studio = get_or_create_collection("99_Studio")
@@ -988,6 +1026,8 @@ def setup_studio(samples=18, res_x=960, res_y=720):
     # Crisp cutaway camera from -X slightly front-3/4 showing hopper -> funnel -> valve -> chute -> flap -> bowl
     cam_data = bpy.data.cameras.new("Anim_Camera")
     cam_data.lens = 48.0
+    cam_data.sensor_fit = "VERTICAL"
+    cam_data.sensor_height = 27.0  # Preserves vertical framing across 4:3 and 16:9 (1920x1080)
     cam_data.clip_start = 0.05
     cam_data.clip_end = 500.0
     cam = bpy.data.objects.new("Anim_Camera", cam_data)
@@ -1026,7 +1066,10 @@ def evaluate_telemetry(sim):
     """Bake rigid-body cache and measure pellet distribution & flap swing across the animation."""
     scene = bpy.context.scene
     t0 = time.time()
-    print("Baking rigid-body physics cache (Frames 1..240, 24 substeps/frame)...")
+    print(
+        f"Baking rigid-body physics cache (Frames {FRAME_START}..{FRAME_END} @ {FPS} fps, "
+        f"{SUBSTEPS_PER_FRAME} substeps/frame)..."
+    )
     bpy.ops.ptcache.bake_all(bake=True)
     print(f"Physics bake finished in {time.time() - t0:.2f} s")
 
@@ -1038,10 +1081,11 @@ def evaluate_telemetry(sim):
     max_flap_frame = FRAME_ROTATE_START
     flap_angles = {}
 
-    # Sample every 4 frames to find peak flap swing accurately (and best mid-dispense flap-open frame)
-    best_dispense_flap_frame = 96
+    # Sample periodically to find peak flap swing accurately (and best mid-dispense flap-open frame)
+    sample_step = max(1, FPS // 12)
+    best_dispense_flap_frame = FLAP_SHOWCASE_DEFAULT
     best_dispense_flap_deg = 0.0
-    for f in range(FRAME_START, FRAME_END + 1, 4):
+    for f in range(FRAME_START, FRAME_END + 1, sample_step):
         scene.frame_set(f)
         depsgraph.update()
         eval_flap = col_flap.evaluated_get(depsgraph)
@@ -1050,12 +1094,12 @@ def evaluate_telemetry(sim):
         if ang_deg > max_flap_deg:
             max_flap_deg = ang_deg
             max_flap_frame = f
-        if 85 <= f <= 145 and ang_deg > best_dispense_flap_deg:
+        if FLAP_SEARCH_START <= f <= FLAP_SEARCH_END and ang_deg > best_dispense_flap_deg:
             best_dispense_flap_deg = ang_deg
             best_dispense_flap_frame = f
 
-    # Refine peak around max_flap_frame
-    for f in range(max(FRAME_START, max_flap_frame - 3), min(FRAME_END, max_flap_frame + 4)):
+    # Refine peak around max_flap_frame and best_dispense_flap_frame
+    for f in range(max(FRAME_START, max_flap_frame - sample_step + 1), min(FRAME_END, max_flap_frame + sample_step)):
         scene.frame_set(f)
         depsgraph.update()
         eval_flap = col_flap.evaluated_get(depsgraph)
@@ -1064,7 +1108,22 @@ def evaluate_telemetry(sim):
             max_flap_deg = ang_deg
             max_flap_frame = f
 
-    checkpoints = [FRAME_SETTLE_END, 66, best_dispense_flap_frame, 160, FRAME_END]
+    for f in range(
+        max(FLAP_SEARCH_START, best_dispense_flap_frame - sample_step + 1),
+        min(FLAP_SEARCH_END, best_dispense_flap_frame + sample_step - 1) + 1,
+    ):
+        scene.frame_set(f)
+        depsgraph.update()
+        eval_flap = col_flap.evaluated_get(depsgraph)
+        ang_deg = math.degrees(eval_flap.matrix_world.to_euler().x)
+        if ang_deg > best_dispense_flap_deg:
+            best_dispense_flap_deg = ang_deg
+            best_dispense_flap_frame = f
+        if ang_deg > max_flap_deg:
+            max_flap_deg = ang_deg
+            max_flap_frame = f
+
+    checkpoints = [FRAME_SETTLE_END, FRAME_VALVE_LOADING, best_dispense_flap_frame, FRAME_BOWL_FILLING, FRAME_END]
     print("\n--- PHYSICS TELEMETRY ---")
     final_counts = None
     for f in checkpoints:
@@ -1096,7 +1155,7 @@ def evaluate_telemetry(sim):
     return best_dispense_flap_frame, max_flap_deg, final_counts
 
 
-def render_keyframes(flap_showcase_frame, samples=24, res_x=960, res_y=720):
+def render_keyframes(flap_showcase_frame, samples=24, res_x=1920, res_y=1080):
     os.makedirs(KEYFRAME_DIR, exist_ok=True)
     scene = bpy.context.scene
     scene.render.image_settings.media_type = "IMAGE"
@@ -1109,9 +1168,9 @@ def render_keyframes(flap_showcase_frame, samples=24, res_x=960, res_y=720):
     flap_f = flap_showcase_frame
     keyframe_specs = [
         (FRAME_SETTLE_END, f"kf_01_f{FRAME_SETTLE_END:03d}_settled.png"),
-        (66, "kf_02_f066_valve_loading.png"),
+        (FRAME_VALVE_LOADING, f"kf_02_f{FRAME_VALVE_LOADING:03d}_valve_loading.png"),
         (flap_f, f"kf_03_f{flap_f:03d}_chute_flap_open.png"),
-        (160, "kf_04_f160_bowl_filling.png"),
+        (FRAME_BOWL_FILLING, f"kf_04_f{FRAME_BOWL_FILLING:03d}_bowl_filling.png"),
         (FRAME_END, f"kf_05_f{FRAME_END:03d}_final_settled.png"),
     ]
     paths = []
@@ -1126,29 +1185,71 @@ def render_keyframes(flap_showcase_frame, samples=24, res_x=960, res_y=720):
     return paths
 
 
-def render_mp4(samples=12, res_x=960, res_y=720):
+def bake_cutaway_modifiers_for_render():
+    """Apply X-plane SectionCut & EdgeSplit modifiers once before animation render.
+
+    Every cut object is either stationary or rotates strictly around the X axis
+    (valve, shaft, hinged flap), so an X-constant Boolean plane cut is invariant
+    across all frames. Baking it once eliminates per-frame CPU EXACT Boolean work.
+    """
+    scene = bpy.context.scene
+    prev_frame = scene.frame_current
+    scene.frame_set(FRAME_START)
+    bpy.context.view_layer.update()
+
+    applied = 0
+    for obj in list(bpy.data.objects):
+        if obj.type != "MESH" or "SectionCut" not in obj.modifiers:
+            continue
+        was_hidden = obj.hide_viewport
+        obj.hide_viewport = False
+        bpy.context.view_layer.objects.active = obj
+        for mod_name in ("SectionCut", "EdgeSplit"):
+            if mod_name in obj.modifiers:
+                bpy.ops.object.modifier_apply(modifier=mod_name)
+        obj.hide_viewport = was_hidden
+        applied += 1
+
+    scene.frame_set(prev_frame)
+    print(f"Pre-baked SectionCut modifiers on {applied} cutaway meshes for fast animation render")
+
+
+def render_mp4(samples=64, res_x=1920, res_y=1080):
     os.makedirs(RENDER_DIR, exist_ok=True)
     scene = bpy.context.scene
+    enable_best_cycles_device(scene)
+    bake_cutaway_modifiers_for_render()
     scene.frame_start = FRAME_START
     scene.frame_end = FRAME_END
     scene.render.fps = FPS
+    scene.render.fps_base = 1.0
     scene.render.resolution_x = res_x
     scene.render.resolution_y = res_y
+    scene.render.use_persistent_data = True
     scene.cycles.samples = samples
     scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.04
+    scene.cycles.adaptive_threshold = 0.015
     scene.cycles.use_denoising = True
-    scene.cycles.max_bounces = 5
-    scene.cycles.diffuse_bounces = 2
-    scene.cycles.glossy_bounces = 3
-    scene.cycles.transmission_bounces = 4
-    scene.cycles.transparent_max_bounces = 4
+    scene.cycles.use_animated_seed = False
+    scene.cycles.max_bounces = 8
+    scene.cycles.diffuse_bounces = 4
+    scene.cycles.glossy_bounces = 6
+    scene.cycles.transmission_bounces = 8
+    scene.cycles.transparent_max_bounces = 8
+    scene.cycles.sample_clamp_indirect = 8.0
 
     scene.render.image_settings.media_type = "VIDEO"
     scene.render.ffmpeg.format = "MPEG4"
     scene.render.ffmpeg.codec = "H264"
-    scene.render.ffmpeg.constant_rate_factor = "MEDIUM"
-    scene.render.ffmpeg.ffmpeg_preset = "GOOD"
+    if hasattr(scene.render.ffmpeg, "custom_constant_rate_factor"):
+        scene.render.ffmpeg.constant_rate_factor = "CUSTOM"
+        scene.render.ffmpeg.custom_constant_rate_factor = 14
+    else:
+        scene.render.ffmpeg.constant_rate_factor = "PERC_LOSSLESS"
+    scene.render.ffmpeg.ffmpeg_preset = "BEST"
+    scene.render.ffmpeg.gopsize = 30
+    scene.render.ffmpeg.use_max_b_frames = True
+    scene.render.ffmpeg.max_b_frames = 2
     scene.render.use_file_extension = False
     scene.render.filepath = VIDEO_PATH
 

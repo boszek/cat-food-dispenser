@@ -8,6 +8,15 @@ __pycache__/
 *.blend1
 *.blend2
 
+# Android build outputs
+android-app/build/
+
+# Intermediate generated HTML for PDF export
+docs/assembly_instructions.html
+
+# Local unrelated workspace folder (kept local, excluded from git)
+organizer_p1s/
+
 # OS & temporary archives
 .DS_Store
 *.zip

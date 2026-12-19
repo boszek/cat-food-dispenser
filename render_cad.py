@@ -725,7 +725,7 @@ def main():
             "Ref_AntMoat_Water",
             "Ref_Stainless_Bowl",
             "03_Main_Pedestal_Valve_Body",
-            "06_TPU_AntiPaw_Flap",
+            "06_PETG_AntiPaw_Flap",
             "12_Electronics_Bay_Housing",
             "13_TPU_Electronics_Gasket",
             "14_Electronics_Bay_Lid",
@@ -735,6 +735,7 @@ def main():
             "18_Hopper_2L_Clear",
             "19_TPU_Lid_Gasket",
             "20_Hopper_Weatherproof_Lid",
+            "20b_Hopper_Lid_Handle",
             "21_Desiccant_Basket",
         ]
         cut_rotor_targets = [
@@ -779,7 +780,7 @@ def main():
             "02_Base_Ballast_Plug": (0.0, 0.0, -0.100),
             # Bowl & anti-paw flap forward
             "Ref_Stainless_Bowl": (0.0, 0.115, -0.015),
-            "06_TPU_AntiPaw_Flap": (0.0, 0.055, -0.012),
+            "06_PETG_AntiPaw_Flap": (0.0, 0.055, -0.012),
             # Pedestal & valve body stays at origin (0, 0, 0)
             "03_Main_Pedestal_Valve_Body": (0.0, 0.0, 0.0),
             # -X rotor access stack pulled clearly to -X
@@ -792,13 +793,12 @@ def main():
             "11_TPU_Motor_Pod_Gasket": (0.045, 0.0, 0.0),
             "07_Gear_Driven_48T": (0.072, 0.0, 0.0),
             "08_Gear_Pinion_12T": (0.072, 0.0, 0.0),
-            "09_N20_Motor_Mount_Bracket": (0.112, 0.0, 0.0),
-            "Ref_N20_Shaft": (0.112, 0.0, 0.0),
-            "Ref_N20_Gearbox": (0.112, 0.0, 0.0),
-            "Ref_N20_MotorCan": (0.112, 0.0, 0.0),
-            "Ref_N20_Endcap": (0.112, 0.0, 0.0),
-            "Ref_Hall_Sensor_PCB": (0.215, 0.0, 0.0),
-            "10_Motor_Pod_Cover": (0.215, 0.0, 0.0),
+            "09b_GM16_050_Motor_Mount": (0.112, 0.0, 0.0),
+            "Ref_GM16_Shaft": (0.112, 0.0, 0.0),
+            "Ref_GM16_Gearbox": (0.112, 0.0, 0.0),
+            "Ref_GM16_Can": (0.112, 0.0, 0.0),
+            "Ref_Hall_Sensor_PCB": (0.235, 0.0, 0.0),
+            "10_Motor_Pod_Cover": (0.235, 0.0, 0.0),
             # Rear electronics bay pulled cleanly to -Y
             "12_Electronics_Bay_Housing": (0.0, -0.055, 0.0),
             "Ref_PG7_Cable_Gland": (0.0, -0.055, 0.0),
@@ -819,6 +819,7 @@ def main():
             "21_Desiccant_Basket": (0.0, 0.0, 0.258),
             "19_TPU_Lid_Gasket": (0.0, 0.0, 0.290),
             "20_Hopper_Weatherproof_Lid": (0.0, 0.0, 0.320),
+            "20b_Hopper_Lid_Handle": (0.0, 0.0, 0.355),
         }
 
         for name, info in parts.items():
